@@ -11,7 +11,7 @@
 <p class="lang"><a href="#en">English version below</a></p>
 
 <h1>Политика конфиденциальности</h1>
-<p class="meta">Действует с 17 октября 2026 года, обновлена 4 декабря 2026 года</p>
+<p class="meta">Действует с 17 октября 2026 года, обновлена 5 декабря 2026 года</p>
 
 <p>Эта политика относится к мобильному приложению Traty («приложение»), которое разрабатывает Yessenzhan Nurbayev, Казахстан («мы»). В ней сказано, какие данные остаются на вашем телефоне, какие и когда попадают на наш сервер и какие компании их обрабатывают.</p>
 
@@ -65,13 +65,13 @@
 <p>Акции и новости Traty (скидки на Plus, новое в приложении) приходят push-уведомлением, только если вы сами включили «Акции и новости» в «Настройки» → «Уведомления»; по умолчанию это выключено и выключается там же. Такие уведомления — не чаще раза в несколько дней. Кроме того, при открытии приложение запрашивает у нашего сервера текущие сообщения и акции (без входа и без данных о вас, только платформу телефона) и показывает каждое один раз; какое сообщение подходит (язык, есть ли Plus), решает сам телефон.</p>
 
 <h2>Голос, сканы чеков и уведомления банков</h2>
-<p>Эти функции разбирает в записи OpenAI (OpenAI, L.L.C., США) через наш сервер:</p>
+<p>Эти функции разбирают в записи через наш сервер: голос — OpenAI (OpenAI, L.L.C., США), чеки, документы и уведомления банков — Anthropic (Anthropic, PBC, США); если Anthropic временно недоступен, чек, документ или уведомление читает OpenAI.</p>
 <ul>
 <li><b>Голосовой ввод</b> — приложение просит доступ к микрофону; запись речи и названия ваших категорий отправляются на наш сервер, оттуда в OpenAI для распознавания и разбора в записи.</li>
-<li><b>Скан чека или документа</b> — фото чека или PDF (выписка, квитанция), которые вы сами сняли или выбрали, и названия ваших категорий отправляются в OpenAI, чтобы прочитать операции.</li>
-<li><b>Уведомления банков</b> (Android) — если вы дали доступ к уведомлениям и выбрали банк, Traty читает только уведомления выбранных приложений и только с суммами; их текст отправляется в OpenAI, чтобы понять сумму, продавца и вид операции.</li>
+<li><b>Скан чека или документа</b> — фото чека или PDF (выписка, квитанция), которые вы сами сняли или выбрали, и названия ваших категорий отправляются в Anthropic, чтобы прочитать операции.</li>
+<li><b>Уведомления банков</b> (Android) — если вы дали доступ к уведомлениям и выбрали банк, Traty читает только уведомления выбранных приложений и только с суммами; их текст отправляется в Anthropic, чтобы понять сумму, продавца и вид операции.</li>
 </ul>
-<p>Мы не храним ни звук, ни снимки, ни тексты уведомлений: после ответа они удаляются с нашего сервера, а сохраняются только записи, которые вы подтвердили. OpenAI не использует данные, отправленные через API, для обучения своих моделей и хранит их не дольше 30 дней для защиты от злоупотреблений.</p>
+<p>Мы не храним ни звук, ни снимки, ни тексты уведомлений: после ответа они удаляются с нашего сервера, а сохраняются только записи, которые вы подтвердили. OpenAI и Anthropic не используют данные, отправленные через API, для обучения своих моделей и хранят их не дольше 30 дней для защиты от злоупотреблений.</p>
 
 <h2>Попытки голоса и сканов на Android</h2>
 <p>Число попыток голосового ввода и скана чеков считается по аккаунту, а на Android ещё и по номеру телефона, который Android выдаёт приложению (ANDROID_ID). На сервере хранится не сам номер, а его необратимый хеш (SHA-256) и сколько попыток использовано – только чтобы бесплатные попытки нельзя было получить заново переустановкой приложения. По этому хешу нельзя узнать ни телефон, ни человека.</p>
@@ -81,7 +81,8 @@
 <ul>
 <li><b>Google</b> — вход через Google, Google Play, доставка push-уведомлений на Android (Firebase Cloud Messaging);</li>
 <li><b>Apple</b> — вход через Apple, App Store, покупки в приложении, проверка новой версии в App Store, доставка push-уведомлений на iPhone, iCloud Drive (если включено «Облачное хранение»), обезличенные отчёты о сбоях (если вы разрешили делиться аналитикой);</li>
-<li><b>OpenAI</b> (OpenAI, L.L.C., США) — распознавание голоса, чтение чеков, документов и уведомлений банков (см. выше);</li>
+<li><b>OpenAI</b> (OpenAI, L.L.C., США) — распознавание голоса; чтение чеков, документов и уведомлений банков, когда Anthropic недоступен (см. выше);</li>
+<li><b>Anthropic</b> (Anthropic, PBC, США) — чтение чеков, документов и уведомлений банков (см. выше);</li>
 <li><b>RevenueCat</b> (RevenueCat, Inc., США) — учёт подписок Traty Plus: сведения о покупке и идентификатор, без почты, имени и записей;</li>
 <li><b>Hoster.kz</b> (ТОО «Компания Hoster.KZ») — сервер и его база данных;</li>
 <li><b>PS Cloud</b> (ТОО «Интернет-компания PS») — хранение зашифрованных резервных копий базы.</li>
@@ -110,7 +111,7 @@
 <hr id="en">
 
 <h1>Privacy Policy</h1>
-<p class="meta">Effective 17 October 2026, updated 4 December 2026</p>
+<p class="meta">Effective 17 October 2026, updated 5 December 2026</p>
 
 <p>This policy covers the Traty mobile app (“the app”) developed by Yessenzhan Nurbayev, Kazakhstan (“we”). It explains what stays on your phone, what reaches our server and when, and which companies process it.</p>
 
@@ -164,13 +165,13 @@
 <p>Traty offers and news (Plus deals, what's new in the app) come as push notifications only if you turned on «Offers and news» yourself in Settings → Notifications; it is off by default and is turned off there too. Such notifications come no more than once every few days. Besides, on opening the app asks our server for current messages and offers (without signing in and with no data about you, only the phone's platform) and shows each one once; which message fits (language, whether you have Plus) the phone decides itself.</p>
 
 <h2>Voice, receipt scans and bank notifications</h2>
-<p>These features are turned into entries by OpenAI (OpenAI, L.L.C., USA) through our server:</p>
+<p>These features are turned into entries through our server: voice by OpenAI (OpenAI, L.L.C., USA), receipts, documents and bank notifications by Anthropic (Anthropic, PBC, USA); if Anthropic is briefly unavailable, a receipt, document or notification is read by OpenAI.</p>
 <ul>
 <li><b>Voice entry</b> — the app asks for microphone access; the recording and the names of your categories go to our server and from there to OpenAI to be recognized and read into entries.</li>
-<li><b>Receipt or document scan</b> — the receipt photo or PDF (statement, receipt) you took or picked yourself and the names of your categories go to OpenAI to read the transactions.</li>
-<li><b>Bank notifications</b> (Android) — if you gave notification access and picked a bank, Traty reads only the notifications of the apps you picked and only those with amounts; their text goes to OpenAI to understand the amount, the merchant and the kind of transaction.</li>
+<li><b>Receipt or document scan</b> — the receipt photo or PDF (statement, receipt) you took or picked yourself and the names of your categories go to Anthropic to read the transactions.</li>
+<li><b>Bank notifications</b> (Android) — if you gave notification access and picked a bank, Traty reads only the notifications of the apps you picked and only those with amounts; their text goes to Anthropic to understand the amount, the merchant and the kind of transaction.</li>
 </ul>
-<p>We keep neither the sound, the photos nor the notification texts: they are deleted from our server once answered, and only the entries you confirm are saved. OpenAI does not use data sent through its API to train its models and keeps it for no more than 30 days for abuse monitoring.</p>
+<p>We keep neither the sound, the photos nor the notification texts: they are deleted from our server once answered, and only the entries you confirm are saved. OpenAI and Anthropic do not use data sent through their APIs to train their models and keep it for no more than 30 days for abuse monitoring.</p>
 
 <h2>Voice and scan tries on Android</h2>
 <p>The number of voice and receipt-scan tries is counted by the account and, on Android, also by the number Android gives the app for the phone (ANDROID_ID). The server keeps not the number itself but its one-way hash (SHA-256) and how many tries are used – only so that free tries can’t be had again by reinstalling the app. The hash tells neither the phone nor the person.</p>
@@ -180,7 +181,8 @@
 <ul>
 <li><b>Google</b> — Sign in with Google, Google Play, push notification delivery on Android (Firebase Cloud Messaging);</li>
 <li><b>Apple</b> — Sign in with Apple, App Store, in-app purchases, checking the App Store for a new version, push notification delivery on iPhone, iCloud Drive (if Cloud backup is on), anonymous crash reports (if you allowed sharing analytics);</li>
-<li><b>OpenAI</b> (OpenAI, L.L.C., USA) — voice recognition, reading receipts, documents and bank notifications (see above);</li>
+<li><b>OpenAI</b> (OpenAI, L.L.C., USA) — voice recognition; reading receipts, documents and bank notifications when Anthropic is unavailable (see above);</li>
+<li><b>Anthropic</b> (Anthropic, PBC, USA) — reading receipts, documents and bank notifications (see above);</li>
 <li><b>RevenueCat</b> (RevenueCat, Inc., USA) — keeps track of Traty Plus subscriptions: purchase details and an identifier, with no email, name or entries;</li>
 <li><b>Hoster.kz</b> — hosts our server and its database;</li>
 <li><b>PS Cloud</b> — stores encrypted backups of the database.</li>
