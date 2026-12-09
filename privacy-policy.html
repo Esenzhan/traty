@@ -11,7 +11,7 @@
 <p class="lang"><a href="#en">English version below</a></p>
 
 <h1>Политика конфиденциальности</h1>
-<p class="meta">Действует с 17 октября 2026 года, обновлена 5 декабря 2026 года</p>
+<p class="meta">Действует с 17 октября 2026 года, обновлена 9 декабря 2026 года</p>
 
 <p>Эта политика относится к мобильному приложению Traty («приложение»), которое разрабатывает Yessenzhan Nurbayev, Казахстан («мы»). В ней сказано, какие данные остаются на вашем телефоне, какие и когда попадают на наш сервер и какие компании их обрабатывают.</p>
 
@@ -38,6 +38,10 @@
 
 <h2>Синхронизация</h2>
 <p>Если вы вошли в учётную запись и включили «Синхронизацию» («Аккаунт» → «Синхронизация»), ваши бюджеты, долги, пересчёты капитала и цели хранятся на нашем сервере в Казахстане, чтобы они были одинаковыми на всех ваших устройствах с этой учётной записью. Бюджеты хранятся так же, как общие: категории, лимиты, регулярные платежи, записи и остаток; долги — с платежами, пересчёты — с позициями и курсами, цели — с суммами и сроками. Их видите только вы. Выключить можно в любой момент: бюджеты со всеми записями остаются на телефоне, где синхронизацию выключили, и удаляются с сервера; долги, капитал и цели остаются на каждом устройстве как есть и удаляются с сервера. Бюджеты, которыми вы делитесь с другими людьми, остаются общими.</p>
+
+<h2>ИИ-ассистенты</h2>
+<p>С Traty Plus или Pro вы можете сами подключить к своему Traty ИИ-ассистента – например, Claude или ChatGPT – по адресу api.traty.kz/mcp. Ассистент подключается только после того, как вы вошли в Traty и нажали «Разрешить». Он может только читать – менять и удалять он ничего не может: бюджеты, счета и балансы, записи, итоги по категориям, долги, пересчёты капитала и цели. Он видит только то, что хранится на нашем сервере: общие бюджеты и – если включена «Синхронизация» – ваши личные данные. То, что хранится только на телефоне, ему недоступно.</p>
+<p>Прочитанное ассистент передаёт компании, которой он принадлежит (например, Anthropic или OpenAI); дальше эти данные обрабатываются по её правилам, и за это мы не отвечаем. Мы храним только название подключённого ассистента, когда вы дали доступ и когда он последний раз читал, и отпечатки (хеши) его ключей доступа; в журнале сервера – какой инструмент он вызвал и когда, без прочитанных данных. Отключить ассистента можно в любой момент – в Traty («Настройки» → «ИИ-ассистенты») или в самом ассистенте; его ключи сразу перестают работать. Доступ прекращается и вместе с удалением учётной записи, «Очисткой всех данных» или окончанием Plus.</p>
 
 <h2>Согласие на обработку персональных данных</h2>
 <p>Перед входом приложение просит отметить согласие на сбор и обработку ваших персональных данных — имени, почты, записей общих бюджетов и того, что вы синхронизируете, — по этой политике. Без согласия войти нельзя. Мы храним дату согласия и версию текста, на который оно дано. Данные обрабатываются только для работы «Совместного доступа» и «Синхронизации» и хранятся на сервере в Казахстане. Отозвать согласие можно, удалив учётную запись в приложении или написав нам; после этого данные на сервере удаляются.</p>
@@ -69,7 +73,7 @@
 <ul>
 <li><b>Голосовой ввод</b> — приложение просит доступ к микрофону; запись речи и названия ваших категорий отправляются на наш сервер, оттуда в OpenAI для распознавания и разбора в записи.</li>
 <li><b>Скан чека или документа</b> — фото чека или PDF (выписка, квитанция), которые вы сами сняли или выбрали, и названия ваших категорий отправляются в Anthropic, чтобы прочитать операции.</li>
-<li><b>Уведомления банков</b> (Android) — если вы дали доступ к уведомлениям и выбрали банк, Traty читает только уведомления выбранных приложений и только с суммами; их текст отправляется в Anthropic, чтобы понять сумму, продавца и вид операции.</li>
+<li><b>Уведомления банков</b> — на Android, если вы дали доступ к уведомлениям и выбрали банк, Traty читает только уведомления выбранных приложений и только с суммами; на iPhone — те уведомления, которые передаёт Traty ваша автоматизация в «Командах». Текст уведомления отправляется на наш сервер: уведомления знакомых банков он разбирает сам по шаблону банка, остальные — с помощью Anthropic, чтобы понять сумму, продавца и вид операции.</li>
 </ul>
 <p>Мы не храним ни звук, ни снимки, ни тексты уведомлений: после ответа они удаляются с нашего сервера, а сохраняются только записи, которые вы подтвердили. OpenAI и Anthropic не используют данные, отправленные через API, для обучения своих моделей и хранят их не дольше 30 дней для защиты от злоупотреблений.</p>
 <p>На Android попытки голоса и сканов считаются ещё и по номеру устройства (ANDROID_ID): на сервере хранится только его необратимый хеш – чтобы бесплатные попытки нельзя было получить заново переустановкой приложения.</p>
@@ -87,7 +91,7 @@
 <li><b>PS Cloud</b> (ТОО «Интернет-компания PS») — хранение зашифрованных резервных копий базы.</li>
 </ul>
 <p>Сервер, база данных и резервные копии находятся в Казахстане, в дата-центрах в Алматы. Когда вы обращаетесь к серверу, он, как любой сервер, получает технические данные: IP-адрес и время запроса.</p>
-<p>Курсы валют телефон раз в день получает с нашего сервера. Сервер берёт их у Национального банка Республики Казахстан (nationalbank.kz), а курсы валют, которых у банка нет, — у ExchangeRate-API (exchangerate-api.com). Ваших данных в этих запросах нет. Если наш сервер не отвечает, телефон обращается к сайту банка напрямую — в запросе только дата; сайт банка, как любой сайт, видит IP-адрес и время запроса.</p>
+<p>Курсы валют телефон получает с нашего сервера – раз в несколько минут, пока приложение открыто. Сервер берёт их у Национального банка Республики Казахстан (nationalbank.kz), курсы валют, которых у банка нет, — у ExchangeRate-API (exchangerate-api.com), а курсы криптовалют — у CoinGecko (coingecko.com). Ваших данных в этих запросах нет. Если наш сервер не отвечает, телефон обращается к сайту банка напрямую — в запросе только дата; сайт банка, как любой сайт, видит IP-адрес и время запроса.</p>
 <p>Мы можем раскрыть данные, если этого требует закон.</p>
 
 <h2>Сколько хранятся данные и как их удалить</h2>
@@ -110,7 +114,7 @@
 <hr id="en">
 
 <h1>Privacy Policy</h1>
-<p class="meta">Effective 17 October 2026, updated 5 December 2026</p>
+<p class="meta">Effective 17 October 2026, updated 9 December 2026</p>
 
 <p>This policy covers the Traty mobile app (“the app”) developed by Yessenzhan Nurbayev, Kazakhstan (“we”). It explains what stays on your phone, what reaches our server and when, and which companies process it.</p>
 
@@ -137,6 +141,10 @@
 
 <h2>Sync</h2>
 <p>If you are signed in and turn on Sync (“Account” → “Sync”), your budgets, debts, net-worth recounts and goals are kept on our server in Kazakhstan, so that they are the same on all your devices with this account. Budgets are kept the way shared ones are: categories, limits, regular payments, entries and balance; debts with their payments, recounts with their items and rates, goals with their amounts and dates. Only you see them. You can turn it off at any time: budgets stay, with all their entries, on the phone it was turned off on and are deleted from the server; debts, capital and goals stay on each device as they are and are deleted from the server. Budgets you share with other people stay shared.</p>
+
+<h2>AI assistants</h2>
+<p>With Traty Plus or Pro you can connect an AI assistant of your choice – Claude or ChatGPT, for example – to your Traty at api.traty.kz/mcp. An assistant is connected only after you sign in to Traty and tap “Allow”. It can only read – it cannot change or delete anything: budgets, accounts and balances, entries, totals by category, debts, net-worth recounts and goals. It sees only what is kept on our server: shared budgets and – if Sync is on – your personal data. What is kept only on your phone is out of its reach.</p>
+<p>What the assistant reads it passes to the company it belongs to (Anthropic or OpenAI, for example); from there that data is handled under that company’s own terms, which we are not responsible for. We keep only the connected assistant’s name, when you gave it access and when it last read, and fingerprints (hashes) of its access keys; the server’s log keeps which tool it called and when, without what it read. You can disconnect an assistant at any time – in Traty (“Settings” → “AI assistants”) or in the assistant itself; its keys stop working at once. Access also ends when you delete your account, use “Clear all data”, or when Plus ends.</p>
 
 <h2>Consent to processing personal data</h2>
 <p>Before signing in, the app asks you to tick a box consenting to the collection and processing of your personal data — name, email, shared budget entries and what you sync — under this policy. You can’t sign in without it. We keep the date of your consent and the version of the text you agreed to. The data is processed only to run Shared access and Sync and is stored on a server in Kazakhstan. You can withdraw consent by deleting your account in the app or by writing to us; your data on the server is then deleted.</p>
@@ -168,7 +176,7 @@
 <ul>
 <li><b>Voice entry</b> — the app asks for microphone access; the recording and the names of your categories go to our server and from there to OpenAI to be recognized and read into entries.</li>
 <li><b>Receipt or document scan</b> — the receipt photo or PDF (statement, receipt) you took or picked yourself and the names of your categories go to Anthropic to read the transactions.</li>
-<li><b>Bank notifications</b> (Android) — if you gave notification access and picked a bank, Traty reads only the notifications of the apps you picked and only those with amounts; their text goes to Anthropic to understand the amount, the merchant and the kind of transaction.</li>
+<li><b>Bank notifications</b> — on Android, if you gave notification access and picked a bank, Traty reads only the notifications of the apps you picked and only those with amounts; on iPhone, the notifications your Shortcuts automation passes to Traty. The notification's text goes to our server: notifications of banks it knows it reads itself by the bank's template, the rest with Anthropic's help, to understand the amount, the merchant and the kind of transaction.</li>
 </ul>
 <p>We keep neither the sound, the photos nor the notification texts: they are deleted from our server once answered, and only the entries you confirm are saved. OpenAI and Anthropic do not use data sent through their APIs to train their models and keep it for no more than 30 days for abuse monitoring.</p>
 <p>On Android, voice and scan tries are also counted by the device's number (ANDROID_ID): the server keeps only its one-way hash – so that free tries can’t be had again by reinstalling the app.</p>
@@ -186,7 +194,7 @@
 <li><b>PS Cloud</b> — stores encrypted backups of the database.</li>
 </ul>
 <p>The server, database and backups are located in Kazakhstan, in data centers in Almaty. Like any server, ours receives technical data with each request: IP address and time.</p>
-<p>Once a day the phone gets exchange rates from our server. The server takes them from the National Bank of Kazakhstan (nationalbank.kz) and, for currencies the bank does not publish, from ExchangeRate-API (exchangerate-api.com). None of your data is in these requests. If our server does not answer, the phone asks the bank's website directly, sending only a date; like any website, the bank's sees the IP address and time of the request.</p>
+<p>The phone gets exchange rates from our server, every few minutes while the app is open. The server takes them from the National Bank of Kazakhstan (nationalbank.kz), for currencies the bank does not publish from ExchangeRate-API (exchangerate-api.com), and for cryptocurrencies from CoinGecko (coingecko.com). None of your data is in these requests. If our server does not answer, the phone asks the bank's website directly, sending only a date; like any website, the bank's sees the IP address and time of the request.</p>
 <p>We may disclose data if required by law.</p>
 
 <h2>Retention and deletion</h2>
