@@ -17,12 +17,17 @@
   var GUIDES = [{ id: "applePay", href: "apple-pay.html" }, { id: "notice", href: "bank-notice.html" }];
   var ORDER = ["auto", "light", "dark"];
   function saved() { try { return localStorage.getItem("traty-theme") || "auto"; } catch (e) { return "auto"; } }
+  var media = window.matchMedia ? matchMedia("(prefers-color-scheme: dark)") : null;
+  function isDark() { var m = saved(); return m === "dark" || (m === "auto" && !!(media && media.matches)); }
+  function tell() { try { window.dispatchEvent(new Event("traty-theme")); } catch (e) {} }
   function apply(mode) {
     if (mode === "auto") document.documentElement.removeAttribute("data-theme"); else document.documentElement.setAttribute("data-theme", mode);
     try { localStorage.setItem("traty-theme", mode); } catch (e) {}
+    tell();
   }
   apply(saved());
-  window.TratySite = { mount: function (o) {
+  if (media) { if (media.addEventListener) media.addEventListener("change", tell); else if (media.addListener) media.addListener(tell); }
+  window.TratySite = { isDark: isDark, mount: function (o) {
     var T = TEXTS[o.lang] || TEXTS.en;
     var langs = o.langs || Object.keys(NAMES);
     var brand = document.querySelector(".brand");

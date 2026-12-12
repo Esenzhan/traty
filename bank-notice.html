@@ -510,11 +510,18 @@
     {
       if (i === T.list.length - 1) { var cap = document.createElement("small"); cap.textContent = T.finished; span.appendChild(cap); }
       var img = document.createElement("img"); img.className = "shot"; img.loading = "lazy"; img.alt = "";
-      img.src = "notice-steps/" + shotLang + "-" + (i + 1) + ".jpg"; span.appendChild(img);
+      img.setAttribute("data-step", i + 1); span.appendChild(img);
     }
     li.appendChild(span);
     document.getElementById("list").appendChild(li);
   });
+  // A dark page shows the light phone's screens, a light page – the dark phone's (2026-12-12).
+  function shots() {
+    var tail = TratySite.isDark() ? ".jpg" : "-dark.jpg";
+    document.querySelectorAll("img[data-step]").forEach(function (img) { img.src = "notice-steps/" + shotLang + "-" + img.getAttribute("data-step") + tail; });
+  }
+  shots();
+  window.addEventListener("traty-theme", shots);
 </script>
 </body>
 </html>
