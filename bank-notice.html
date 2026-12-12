@@ -36,6 +36,7 @@
   li:first-child { border-top: 0; }
   li i { flex: none; width: 28px; height: 28px; border-radius: 8px; background: var(--ink); color: var(--bg); font-style: normal; font-weight: 700; font-size: 15px; display: flex; align-items: center; justify-content: center; }
   .note { color: var(--soft); font-size: 15px; text-align: center; margin-top: 8px; }
+  .lang { margin-left: auto; align-self: flex-start; font: inherit; font-size: 14px; font-weight: 600; color: var(--ink); background: var(--card); border: 0; border-radius: 999px; padding: 7px 12px; -webkit-appearance: none; appearance: none; }
   .langs { margin-left: auto; align-self: flex-start; display: flex; background: var(--card); border-radius: 999px; padding: 3px; }
   .langs a { color: var(--soft); text-decoration: none; font-size: 13px; font-weight: 600; padding: 6px 10px; border-radius: 999px; }
   .langs a.on { background: var(--pill); color: var(--pillInk); }
@@ -53,11 +54,7 @@
   <div class="brand">
     <img src="icon.png" alt="" onerror="this.remove()">
     <div><b>Traty</b><span data-t="brand"></span></div>
-    <nav class="langs">
-      <a href="?lang=kk" data-lang="kk">ҚАЗ</a>
-      <a href="?lang=ru" data-lang="ru">РУС</a>
-      <a href="?lang=en" data-lang="en">ENG</a>
-    </nav>
+    <select class="lang" id="lang" aria-label="Language"></select>
   </div>
   <h1 data-t="title"></h1>
   <p class="lead" data-t="lead"></p>
@@ -77,19 +74,21 @@
 <script>
   // The bank notifications guide (2026-12-12): one video for every language – the
   // iPhone is in English in it – and under it the app's own steps, word for word,
-  // with the Shortcuts screens where a language has them (notice-steps/<lang>-N.jpg).
-  var SHOTS = { ru: 7 };
+  // with each language's Shortcuts screens (notice-steps/<lang>-N.jpg).
+  // Uzbek and Kyrgyz have no Shortcuts of their own: those iPhones are in Russian.
+  var SHOTS = { uz: "ru", ky: "ru" };
+  var NAMES = {"kk": "Қазақша", "ru": "Русский", "en": "English", "es": "Español", "pt": "Português", "fr": "Français", "de": "Deutsch", "it": "Italiano", "tr": "Türkçe", "pl": "Polski", "uk": "Українська", "uz": "Oʻzbekcha", "ky": "Кыргызча", "id": "Bahasa Indonesia", "vi": "Tiếng Việt", "th": "ไทย", "hi": "हिन्दी", "ja": "日本語", "ko": "한국어", "zh": "中文"};
   var TEXTS = {
  "ru": {
   "brand": "Учёт расходов",
-  "title": "Траты из уведомлений банка",
-  "lead": "Пришло уведомление банка о покупке – Traty сам записывает её в «Новые оплаты». Нужна iOS 27. Настройка – один раз, около минуты.",
+  "title": "Уведомления банка",
+  "lead": "Покупка из уведомления Kaspi и других банков – в «Новые оплаты». Нужна iOS 27.",
   "hint": "Видео снято на английском интерфейсе iPhone. На вашем языке кнопки называются так, как в шагах ниже.",
   "steps": "Шаги",
-  "note": "Те же шаги есть в Traty: «Настройки» → «Автоматизация» → «Уведомления банка».",
   "privacy": "Конфиденциальность",
   "terms": "Условия",
   "help": "Поддержка",
+  "finished": "Так выглядит готовая команда:",
   "list": [
    "Откройте «Команды» и нажмите «+» внизу – новая быстрая команда.",
    "В поиске действий нажмите «Автоматизация», найдите «Уведомление» и выберите его.",
@@ -97,20 +96,19 @@
    "Найдите в поиске действий «Traty» и выберите «Уведомление банка».",
    "Нажмите поле «Уведомление» в действии Traty → «Выбрать переменную».",
    "Нажмите синюю метку «Уведомление» под триггером.",
-   "Заплатите картой этого банка – операция появится в «Новых оплатах» Traty."
-  ],
-  "finished": "Так выглядит готовая команда:"
+   "Покупки, переводы и пополнения появятся в «Новых оплатах» сами."
+  ]
  },
  "kk": {
   "brand": "Шығындарды есепке алу",
-  "title": "Банк хабарламаларынан шығындар",
-  "lead": "Банктен сатып алу туралы хабарлама келді – Traty оны «Жаңа төлемдер» бөліміне өзі жазады. iOS 27 керек. Бір рет баптайсыз, шамамен бір минут.",
+  "title": "Банк хабарламалары",
+  "lead": "Kaspi мен басқа банктердің хабарламасындағы сатып алу – «Жаңа төлемдерге». iOS 27 қажет.",
   "hint": "Бейне iPhone-ның ағылшын тіліндегі интерфейсінде түсірілген. Сіздің тіліңізде батырмалар төмендегі қадамдардағыдай аталады.",
   "steps": "Қадамдар",
-  "note": "Осы қадамдар Traty-да да бар: «Баптаулар» → «Автоматтандыру» → «Банк хабарламалары».",
   "privacy": "Құпиялылық",
   "terms": "Шарттар",
   "help": "Қолдау",
+  "finished": "Дайын пәрмен осылай көрінеді:",
   "list": [
    "«Пәрмендерді» ашып, төмендегі «+» батырмасын басыңыз – жаңа жылдам пәрмен.",
    "Әрекеттер іздеуінде «Автоматтандыру» батырмасын басып, «Хабарландыру» тауып, оны таңдаңыз.",
@@ -118,20 +116,19 @@
    "Әрекеттер іздеуінен «Traty» тауып, «Банк хабарламасы» әрекетін таңдаңыз.",
    "Traty әрекетіндегі «Хабарлама» өрісін басыңыз → «Айнымалыны таңдау».",
    "Триггер астындағы көк «Хабарландыру» белгісін басыңыз.",
-   "Осы банктің картасымен төлеңіз – операция Traty-дағы «Жаңа төлемдер» бөліміне түседі."
-  ],
-  "finished": "Дайын пәрмен осылай көрінеді:"
+   "Сатып алулар, аударымдар мен толықтырулар «Жаңа төлемдерде» өзі пайда болады."
+  ]
  },
  "en": {
   "brand": "Expense tracker",
-  "title": "Expenses from bank notifications",
-  "lead": "Your bank notifies you about a purchase – Traty records it in «New payments» by itself. Needs iOS 27. Set it up once – about a minute.",
+  "title": "Bank notifications",
+  "lead": "A purchase from a Kaspi or other bank notification – into «New payments». Needs iOS 27.",
   "hint": "Recorded with the iPhone in English. In other languages the buttons are named as in the steps below.",
   "steps": "Steps",
-  "note": "The same steps are in Traty: Settings → Automation → Bank notifications.",
   "privacy": "Privacy",
   "terms": "Terms",
   "help": "Support",
+  "finished": "This is how the finished shortcut looks:",
   "list": [
    "Open «Shortcuts» and tap «+» at the bottom – a new shortcut.",
    "In the actions search tap «Automation», find «Notification» and pick it.",
@@ -139,9 +136,348 @@
    "Find «Traty» in the actions search and pick «Bank notification».",
    "Tap the «Notification» field in the Traty action → «Select Variable».",
    "Tap the blue «Notification» tag under the trigger.",
-   "Pay with this bank's card – the transaction shows up in Traty's «New payments»."
-  ],
-  "finished": "This is how the finished shortcut looks:"
+   "Purchases, transfers and top-ups will appear in «New payments» by themselves."
+  ]
+ },
+ "es": {
+  "brand": "Control de gastos",
+  "title": "Notificaciones del banco",
+  "lead": "Compra desde la notificación de Kaspi y otros bancos – a Pagos nuevos. Requiere iOS 27.",
+  "hint": "El vídeo está grabado con el iPhone en inglés. En tu idioma, los botones se llaman como en los pasos de abajo.",
+  "steps": "Pasos",
+  "privacy": "Privacidad",
+  "terms": "Condiciones",
+  "help": "Soporte",
+  "finished": "Así se ve el atajo terminado:",
+  "list": [
+   "Abre «Atajos» y toca «+» abajo – un atajo nuevo.",
+   "En la búsqueda de acciones, toca «Automatización», busca «Notificación» y selecciónala.",
+   "Toca «App» y elige la app de tu banco, por ejemplo «Kaspi.kz». Con «+» puedes añadir más bancos.",
+   "Busca «Traty» en la búsqueda de acciones y elige «Notificación del banco».",
+   "Toca el campo «Notificación» en la acción de Traty → «Seleccionar variable».",
+   "Toca la etiqueta azul «Notificación» debajo del activador.",
+   "Las compras, transferencias y recargas aparecerán solas en «Pagos nuevos»."
+  ]
+ },
+ "pt": {
+  "brand": "Controle de gastos",
+  "title": "Notificações do banco",
+  "lead": "Compra pela notificação do Kaspi e de outros bancos – em Novos pagamentos. Requer iOS 27.",
+  "hint": "O vídeo foi gravado com o iPhone em inglês. No seu idioma, os botões têm os nomes dos passos abaixo.",
+  "steps": "Passos",
+  "privacy": "Privacidade",
+  "terms": "Termos",
+  "help": "Suporte",
+  "finished": "Assim fica o atalho pronto:",
+  "list": [
+   "Abra o «Atalhos» e toque em «+» embaixo – um novo atalho.",
+   "Na busca de ações, toque em «Automação», encontre «Notificação» e selecione.",
+   "Toque em «App» e escolha o app do seu banco, por exemplo «Kaspi.kz». Com «+» você pode adicionar mais bancos.",
+   "Busque «Traty» nas ações e escolha «Notificação do banco».",
+   "Toque no campo «Notificação» na ação do Traty → «Selecionar Variável».",
+   "Toque na etiqueta azul «Notificação» abaixo do gatilho.",
+   "Compras, transferências e recargas aparecerão sozinhas em «Novos pagamentos»."
+  ]
+ },
+ "fr": {
+  "brand": "Suivi des dépenses",
+  "title": "Notifications de la banque",
+  "lead": "Achat depuis la notification de Kaspi et d'autres banques – dans Nouveaux paiements. iOS 27 requis.",
+  "hint": "La vidéo a été filmée avec l'iPhone en anglais. Dans votre langue, les boutons portent les noms des étapes ci-dessous.",
+  "steps": "Étapes",
+  "privacy": "Confidentialité",
+  "terms": "Conditions",
+  "help": "Assistance",
+  "finished": "Voici le raccourci terminé :",
+  "list": [
+   "Ouvrez «Raccourcis» et touchez «+» en bas – un nouveau raccourci.",
+   "Dans la recherche d'actions, touchez «Automatisation», trouvez «Notification» et sélectionnez-la.",
+   "Touchez «App» et choisissez l'app de votre banque, par exemple «Kaspi.kz». Avec «+», vous pouvez ajouter d'autres banques.",
+   "Cherchez «Traty» dans les actions et choisissez «Notification bancaire».",
+   "Touchez le champ «Notification» dans l'action Traty → «Sélectionner une variable».",
+   "Touchez l'étiquette bleue «Notification» sous le déclencheur.",
+   "Les achats, virements et recharges apparaîtront seuls dans «Nouveaux paiements»."
+  ]
+ },
+ "de": {
+  "brand": "Ausgaben-Tracker",
+  "title": "Bank-Mitteilungen",
+  "lead": "Einkauf aus der Mitteilung von Kaspi und anderen Banken – unter Neue Zahlungen. Ab iOS 27.",
+  "hint": "Das Video wurde mit einem iPhone auf Englisch aufgenommen. In deiner Sprache heißen die Tasten wie in den Schritten unten.",
+  "steps": "Schritte",
+  "privacy": "Datenschutz",
+  "terms": "Bedingungen",
+  "help": "Support",
+  "finished": "So sieht der fertige Kurzbefehl aus:",
+  "list": [
+   "Öffne «Kurzbefehle» und tippe unten auf «+» – ein neuer Kurzbefehl.",
+   "Tippe in der Aktionssuche auf «Automation», suche «Mitteilung» und wähle sie aus.",
+   "Tippe auf «App» und wähle die App deiner Bank, zum Beispiel «Kaspi.kz». Mit «+» kannst du weitere Banken hinzufügen.",
+   "Suche in den Aktionen nach «Traty» und wähle «Bank-Mitteilung».",
+   "Tippe in der Traty-Aktion auf das Feld «Mitteilung» → «Variable auswählen».",
+   "Tippe auf das blaue Etikett «Mitteilung» unter dem Auslöser.",
+   "Käufe, Überweisungen und Aufladungen erscheinen von selbst unter «Neue Zahlungen»."
+  ]
+ },
+ "it": {
+  "brand": "Monitoraggio spese",
+  "title": "Notifiche della banca",
+  "lead": "Acquisto dalla notifica di Kaspi e di altre banche – in Nuovi pagamenti. Serve iOS 27.",
+  "hint": "Il video è registrato con l'iPhone in inglese. Nella tua lingua i pulsanti si chiamano come nei passaggi qui sotto.",
+  "steps": "Passaggi",
+  "privacy": "Privacy",
+  "terms": "Condizioni",
+  "help": "Assistenza",
+  "finished": "Ecco il comando rapido finito:",
+  "list": [
+   "Apri «Comandi rapidi» e tocca «+» in basso – un nuovo comando rapido.",
+   "Nella ricerca delle azioni tocca «Automazioni», trova «Notifica» e selezionala.",
+   "Tocca «App» e scegli l'app della tua banca, per esempio «Kaspi.kz». Con «+» puoi aggiungere altre banche.",
+   "Cerca «Traty» tra le azioni e scegli «Notifica della banca».",
+   "Tocca il campo «Notifica» nell'azione di Traty → «Seleziona variabile».",
+   "Tocca l'etichetta blu «Notifica» sotto l'attivatore.",
+   "Acquisti, trasferimenti e ricariche compariranno da soli in «Nuovi pagamenti»."
+  ]
+ },
+ "tr": {
+  "brand": "Harcama takibi",
+  "title": "Banka bildirimleri",
+  "lead": "Kaspi ve diğer bankaların bildirimlerinden alışveriş – Yeni ödemeler'e. iOS 27 gerekli.",
+  "hint": "Video, İngilizce iPhone ile kaydedildi. Kendi dilinizde düğmelerin adları aşağıdaki adımlardaki gibidir.",
+  "steps": "Adımlar",
+  "privacy": "Gizlilik",
+  "terms": "Koşullar",
+  "help": "Destek",
+  "finished": "Bitmiş kestirme böyle görünür:",
+  "list": [
+   "«Kestirmeler»i açın ve alttaki «+»ya dokunun – yeni bir kestirme.",
+   "Eylem aramasında «Otomasyon»a dokunun, «Bildirim»i bulun ve seçin.",
+   "«Uygulama»ya dokunun ve bankanızın uygulamasını seçin, örneğin «Kaspi.kz». «+» ile başka bankalar da ekleyebilirsiniz.",
+   "Eylem aramasında «Traty»yi bulun ve «Banka bildirimi»ni seçin.",
+   "Traty eylemindeki «Bildirim» alanına dokunun → «Değişken Seç».",
+   "Tetikleyicinin altındaki mavi «Bildirim» etiketine dokunun.",
+   "Alışverişler, transferler ve yüklemeler «Yeni ödemeler»de kendiliğinden görünecek."
+  ]
+ },
+ "pl": {
+  "brand": "Kontrola wydatków",
+  "title": "Powiadomienia banku",
+  "lead": "Zakup z powiadomienia Kaspi i innych banków – do Nowych płatności. Wymaga iOS 27.",
+  "hint": "Film nagrano na iPhonie w języku angielskim. W twoim języku przyciski nazywają się tak jak w krokach poniżej.",
+  "steps": "Kroki",
+  "privacy": "Prywatność",
+  "terms": "Warunki",
+  "help": "Wsparcie",
+  "finished": "Tak wygląda gotowy skrót:",
+  "list": [
+   "Otwórz «Skróty» i stuknij «+» na dole – nowy skrót.",
+   "W wyszukiwaniu czynności stuknij «Automatyzacja», znajdź «Powiadomienie» i wybierz je.",
+   "Stuknij «Aplikacja» i wybierz aplikację swojego banku, na przykład «Kaspi.kz». Przez «+» możesz dodać kolejne banki.",
+   "Znajdź w czynnościach «Traty» i wybierz «Powiadomienie banku».",
+   "Stuknij pole «Powiadomienie» w czynności Traty → «Wybierz zmienną».",
+   "Stuknij niebieską etykietę «Powiadomienie» pod wyzwalaczem.",
+   "Zakupy, przelewy i doładowania same pojawią się w «Nowe płatności»."
+  ]
+ },
+ "uk": {
+  "brand": "Облік витрат",
+  "title": "Повідомлення банку",
+  "lead": "Покупка зі сповіщення Kaspi та інших банків – у «Нові оплати». Потрібна iOS 27.",
+  "hint": "Відео знято на iPhone англійською. Вашою мовою кнопки називаються так, як у кроках нижче.",
+  "steps": "Кроки",
+  "privacy": "Конфіденційність",
+  "terms": "Умови",
+  "help": "Підтримка",
+  "finished": "Так виглядає готова команда:",
+  "list": [
+   "Відкрийте «Швидкі команди» і натисніть «+» унизу – нова швидка команда.",
+   "У пошуку дій натисніть «Автоматизація», знайдіть «Сповіщення» і виберіть його.",
+   "Натисніть «Програма» і виберіть застосунок свого банку, наприклад «Kaspi.kz». Через «+» можна додати ще банки.",
+   "Знайдіть у пошуку дій «Traty» і виберіть «Сповіщення банку».",
+   "Натисніть поле «Сповіщення» в дії Traty → «Вибрати змінну».",
+   "Натисніть синю мітку «Сповіщення» під тригером.",
+   "Покупки, перекази й поповнення самі з'являться в «Нових оплатах»."
+  ]
+ },
+ "uz": {
+  "brand": "Xarajatlar hisobi",
+  "title": "Bank bildirishnomalari",
+  "lead": "Kaspi va boshqa banklar bildirishnomasidan xarid – «Yangi to‘lovlar»ga. iOS 27 kerak.",
+  "hint": "Video ingliz tilidagi iPhone’da yozib olingan. Tugmalar nomi pastdagi qadamlarda.",
+  "steps": "Qadamlar",
+  "privacy": "Maxfiylik",
+  "terms": "Shartlar",
+  "help": "Yordam",
+  "finished": "Tayyor buyruq shunday ko‘rinadi:",
+  "list": [
+   "«Tezkor buyruqlar»ni oching va pastdagi «+»ni bosing – yangi tezkor buyruq.",
+   "Amallar qidiruvida «Avtomatlashtirish»ni bosing, «Bildirishnoma»ni toping va tanlang.",
+   "«Ilova»ni bosing va bankingiz ilovasini tanlang, masalan «Kaspi.kz». «+» orqali yana banklar qo‘shish mumkin.",
+   "Amallar qidiruvida «Traty»ni toping va «Bank bildirishnomasi»ni tanlang.",
+   "Traty amalidagi «Bildirishnoma» maydonini bosing → «O‘zgaruvchini tanlash».",
+   "Trigger ostidagi ko‘k «Bildirishnoma» belgisini bosing.",
+   "Xaridlar, o‘tkazmalar va to‘ldirishlar «Yangi to‘lovlar»da o‘zi paydo bo‘ladi."
+  ]
+ },
+ "ky": {
+  "brand": "Чыгымдарды эсепке алуу",
+  "title": "Банк билдирүүлөрү",
+  "lead": "Kaspi жана башка банктардын билдирмесинен сатып алуу – «Жаңы төлөмдөргө». iOS 27 керек.",
+  "hint": "Видео англис тилиндеги iPhone’до тартылган. Баскычтардын аттары төмөнкү кадамдарда.",
+  "steps": "Кадамдар",
+  "privacy": "Купуялык",
+  "terms": "Шарттар",
+  "help": "Колдоо",
+  "finished": "Даяр буйрук ушундай көрүнөт:",
+  "list": [
+   "«Тез буйруктарды» ачып, ылдыйдагы «+» баскычын басыңыз – жаңы тез буйрук.",
+   "Аракеттерди издөөдө «Автоматташтыруу» баскычын басып, «Билдирмени» таап, тандаңыз.",
+   "«Колдонмо» баскычын басып, банкыңыздын колдонмосун тандаңыз, мисалы «Kaspi.kz». «+» аркылуу дагы банктарды кошсо болот.",
+   "Аракеттерди издөөдөн «Traty» таап, «Банк билдирмесин» тандаңыз.",
+   "Traty аракетиндеги «Билдирме» талаасын басыңыз → «Өзгөрмөнү тандоо».",
+   "Триггердин астындагы көк «Билдирме» белгисин басыңыз.",
+   "Сатып алуулар, которуулар жана толуктоолор «Жаңы төлөмдөрдө» өзү пайда болот."
+  ]
+ },
+ "id": {
+  "brand": "Pencatat pengeluaran",
+  "title": "Notifikasi bank",
+  "lead": "Pembelian dari notifikasi Kaspi dan bank lain – ke Pembayaran baru. Perlu iOS 27.",
+  "hint": "Video direkam dengan iPhone berbahasa Inggris. Dalam bahasamu, nama tombolnya seperti di langkah-langkah di bawah.",
+  "steps": "Langkah",
+  "privacy": "Privasi",
+  "terms": "Ketentuan",
+  "help": "Dukungan",
+  "finished": "Seperti inilah pintasan yang sudah jadi:",
+  "list": [
+   "Buka «Pintasan» dan ketuk «+» di bawah – pintasan baru.",
+   "Di pencarian tindakan, ketuk «Automasi», cari «Notifikasi», lalu pilih.",
+   "Ketuk «App» dan pilih app bank Anda, misalnya «Kaspi.kz». Lewat «+» Anda bisa menambah bank lain.",
+   "Cari «Traty» di pencarian tindakan dan pilih «Notifikasi bank».",
+   "Ketuk kolom «Notifikasi» di tindakan Traty → «Pilih Variabel».",
+   "Ketuk label biru «Notifikasi» di bawah pemicu.",
+   "Pembelian, transfer, dan isi ulang akan muncul sendiri di «Pembayaran baru»."
+  ]
+ },
+ "vi": {
+  "brand": "Quản lý chi tiêu",
+  "title": "Thông báo ngân hàng",
+  "lead": "Giao dịch mua từ thông báo của Kaspi và các ngân hàng khác – vào Khoản thanh toán mới. Cần iOS 27.",
+  "hint": "Video được quay trên iPhone tiếng Anh. Trong ngôn ngữ của bạn, các nút có tên như trong các bước bên dưới.",
+  "steps": "Các bước",
+  "privacy": "Quyền riêng tư",
+  "terms": "Điều khoản",
+  "help": "Hỗ trợ",
+  "finished": "Phím tắt hoàn chỉnh trông như sau:",
+  "list": [
+   "Mở «Phím tắt» và chạm «+» ở dưới – một phím tắt mới.",
+   "Trong ô tìm tác vụ, chạm «Tự động hóa», tìm «Thông báo» và chọn.",
+   "Chạm «Ứng dụng» và chọn ứng dụng ngân hàng của bạn, ví dụ «Kaspi.kz». Chạm «+» để thêm ngân hàng khác.",
+   "Tìm «Traty» trong ô tìm tác vụ và chọn «Thông báo ngân hàng».",
+   "Chạm trường «Thông báo» trong tác vụ Traty → «Chọn biến».",
+   "Chạm nhãn xanh «Thông báo» bên dưới trình kích hoạt.",
+   "Mua hàng, chuyển khoản và nạp tiền sẽ tự xuất hiện trong «Thanh toán mới»."
+  ]
+ },
+ "th": {
+  "brand": "บันทึกรายจ่าย",
+  "title": "การแจ้งเตือนของธนาคาร",
+  "lead": "การซื้อจากการแจ้งเตือนของ Kaspi และธนาคารอื่น – เข้า «การชำระใหม่» ต้องใช้ iOS 27",
+  "hint": "วิดีโอนี้ถ่ายด้วย iPhone ภาษาอังกฤษ ในภาษาของคุณ ปุ่มต่างๆ มีชื่อตามขั้นตอนด้านล่าง",
+  "steps": "ขั้นตอน",
+  "privacy": "ความเป็นส่วนตัว",
+  "terms": "ข้อกำหนด",
+  "help": "ช่วยเหลือ",
+  "finished": "คำสั่งลัดที่เสร็จแล้วมีหน้าตาแบบนี้:",
+  "list": [
+   "เปิด «คำสั่งลัด» แล้วแตะ «+» ด้านล่าง – คำสั่งลัดใหม่",
+   "ในช่องค้นหาการทำงาน แตะ «การทำงานอัตโนมัติ» หา «การแจ้งเตือน» แล้วเลือก",
+   "แตะ «แอป» แล้วเลือกแอปธนาคารของคุณ เช่น «Kaspi.kz» แตะ «+» เพื่อเพิ่มธนาคารอื่น",
+   "ค้นหา «Traty» ในช่องค้นหาการทำงาน แล้วเลือก «การแจ้งเตือนธนาคาร»",
+   "แตะช่อง «การแจ้งเตือน» ในการทำงานของ Traty → «เลือกตัวแปร»",
+   "แตะป้ายสีน้ำเงิน «การแจ้งเตือน» ใต้ตัวกระตุ้น",
+   "การซื้อ การโอน และการเติมเงินจะปรากฏใน «การชำระเงินใหม่» เอง"
+  ]
+ },
+ "hi": {
+  "brand": "ख़र्च का हिसाब",
+  "title": "बैंक की सूचनाएँ",
+  "lead": "Kaspi और दूसरे बैंकों की सूचना से ख़रीद – «नए भुगतान» में। iOS 27 चाहिए।",
+  "hint": "वीडियो अंग्रेज़ी वाले iPhone पर रिकॉर्ड किया गया है। आपकी भाषा में बटनों के नाम नीचे दिए चरणों जैसे हैं।",
+  "steps": "चरण",
+  "privacy": "प्राइवेसी",
+  "terms": "शर्तें",
+  "help": "सहायता",
+  "finished": "तैयार शॉर्टकट ऐसा दिखता है:",
+  "list": [
+   "«शॉर्टकट» खोलें और नीचे «+» दबाएँ – नया शॉर्टकट।",
+   "ऐक्शन खोज में «ऑटोमेशन» दबाएँ, «सूचना» ढूँढें और चुनें।",
+   "«ऐप» दबाएँ और अपने बैंक का ऐप चुनें, जैसे «Kaspi.kz»। «+» से और बैंक जोड़े जा सकते हैं।",
+   "ऐक्शन खोज में «Traty» ढूँढें और «बैंक सूचना» चुनें।",
+   "Traty ऐक्शन में «सूचना» फ़ील्ड दबाएँ → «वैरिएबल चुनें»।",
+   "ट्रिगर के नीचे नीला «सूचना» टैग दबाएँ।",
+   "ख़रीद, ट्रांसफ़र और टॉप-अप अपने आप «नए भुगतान» में आएँगे।"
+  ]
+ },
+ "ja": {
+  "brand": "家計簿",
+  "title": "銀行の通知",
+  "lead": "Kaspiなど銀行の通知からの購入 – 「新しい支払い」へ。 iOS 27が必要。",
+  "hint": "動画は英語の iPhone で撮影しています。日本語でのボタン名は下の手順のとおりです。",
+  "steps": "手順",
+  "privacy": "プライバシー",
+  "terms": "規約",
+  "help": "サポート",
+  "finished": "完成したショートカットはこうなります：",
+  "list": [
+   "「ショートカット」を開き、下の「+」をタップします – 新しいショートカットです。",
+   "アクションの検索で「オートメーション」をタップし、「通知」を探して選びます。",
+   "「アプリ」をタップし、お使いの銀行のアプリ（例：「Kaspi.kz」）を選びます。「+」で銀行を追加できます。",
+   "アクションの検索で「Traty」を探し、「銀行の通知」を選びます。",
+   "Tratyアクションの「通知」欄をタップ →「変数を選択」。",
+   "トリガーの下にある青い「通知」をタップします。",
+   "購入・送金・入金は自動で「新しい支払い」に表示されます。"
+  ]
+ },
+ "ko": {
+  "brand": "지출 관리",
+  "title": "은행 알림",
+  "lead": "Kaspi 등 은행 알림의 구매 – «새 결제»로. iOS 27 필요.",
+  "hint": "영상은 영어로 설정된 iPhone으로 녹화했습니다. 한국어에서는 버튼 이름이 아래 단계와 같습니다.",
+  "steps": "단계",
+  "privacy": "개인정보",
+  "terms": "약관",
+  "help": "지원",
+  "finished": "완성된 단축어는 이렇게 보입니다:",
+  "list": [
+   "«단축어»를 열고 아래의 «+»를 누르세요 – 새 단축어입니다.",
+   "동작 검색에서 «자동화»를 누르고 «알림»을 찾아 선택하세요.",
+   "«앱»을 누르고 사용하는 은행 앱(예: «Kaspi.kz»)을 선택하세요. «+»로 은행을 더 추가할 수 있습니다.",
+   "동작 검색에서 «Traty»를 찾아 «은행 알림»을 선택하세요.",
+   "Traty 동작의 «알림» 칸을 탭 → «변수 선택».",
+   "트리거 아래의 파란색 «알림»을 탭하세요.",
+   "결제, 이체, 충전이 «새 결제»에 저절로 나타납니다."
+  ]
+ },
+ "zh": {
+  "brand": "记账",
+  "title": "银行通知",
+  "lead": "Kaspi 等银行通知中的消费 – 进入“新付款”。 需要 iOS 27。",
+  "hint": "视频是在英文界面的 iPhone 上录制的。中文界面中的按钮名称见下方步骤。",
+  "steps": "步骤",
+  "privacy": "隐私",
+  "terms": "条款",
+  "help": "支持",
+  "finished": "完成后的快捷指令如下：",
+  "list": [
+   "打开“快捷指令”，轻点底部的“+” – 新建快捷指令。",
+   "在操作搜索中轻点“自动化”，找到“通知”并选择。",
+   "轻点“App”，选择你的银行应用，例如“Kaspi.kz”。通过“+”可以添加更多银行。",
+   "在操作搜索中找到“Traty”，选择“银行通知”。",
+   "轻点 Traty 操作中的“通知”栏 →“选择变量”。",
+   "轻点触发器下方蓝色的“通知”。",
+   "消费、转账和充值会自动出现在“新付款”中。"
+  ]
  }
 };
 
@@ -152,7 +488,9 @@
   document.documentElement.lang = lang;
   document.title = "Traty – " + T.title;
   document.querySelectorAll("[data-t]").forEach(function (el) { el.textContent = T[el.getAttribute("data-t")]; });
-  document.querySelectorAll("[data-lang]").forEach(function (el) { if (el.getAttribute("data-lang") === lang) el.className = "on"; });
+  var pick = document.getElementById("lang");
+  Object.keys(NAMES).forEach(function (code) { var o = document.createElement("option"); o.value = code; o.textContent = NAMES[code]; if (code === lang) o.selected = true; pick.appendChild(o); });
+  pick.onchange = function () { location.search = "?lang=" + pick.value; };
   document.getElementById("player").title = T.title;
 
   // What to tap, in quotes, set in bold – as in the app.
@@ -166,15 +504,15 @@
     });
     return out;
   }
-  var shots = SHOTS[lang] || 0;
+  var shotLang = SHOTS[lang] || lang;
   T.list.forEach(function (step, i) {
     var li = document.createElement("li");
     var num = document.createElement("i"); num.textContent = i + 1; li.appendChild(num);
     var span = document.createElement("span"); span.appendChild(bolded(step));
-    if (i < shots) {
+    {
       if (i === T.list.length - 1) { var cap = document.createElement("small"); cap.textContent = T.finished; span.appendChild(cap); }
       var img = document.createElement("img"); img.className = "shot"; img.loading = "lazy"; img.alt = "";
-      img.src = "notice-steps/" + lang + "-" + (i + 1) + ".jpg"; span.appendChild(img);
+      img.src = "notice-steps/" + shotLang + "-" + (i + 1) + ".jpg"; span.appendChild(img);
     }
     li.appendChild(span);
     document.getElementById("list").appendChild(li);
