@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Safari's banner over the page: Traty's icon, name and «Открыть / Загрузить» (Smart App Banner). -->
+<meta name="apple-itunes-app" content="app-id=6825177056">
+<title>Traty – Подключить ChatGPT</title>
+<link rel="stylesheet" href="site.css">
+<script src="site.js"></script>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.45 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
+  main { max-width: 560px; margin: 0 auto; padding: 24px 16px 48px; }
+  .brand { display: flex; align-items: center; gap: 12px; margin-bottom: 28px; }
+  .brand img { width: 52px; height: 52px; border-radius: 12px; }
+  .brand b { display: block; font-size: 20px; }
+  .brand span { color: var(--soft); font-size: 15px; }
+  h1 { font-size: 34px; line-height: 1.1; letter-spacing: -0.6px; margin: 0 0 12px; }
+  h2 { font-size: 22px; margin: 32px 0 12px; }
+  .lead { color: var(--soft); margin: 0 0 24px; }
+  .hint { color: var(--soft); font-size: 15px; text-align: center; margin: 12px 0 0; }
+  .stage { background: var(--card); border-radius: 16px; padding: 4px 16px; margin-bottom: 16px; }
+  ol { list-style: none; margin: 0; padding: 0; }
+  li { display: flex; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); }
+  li:first-child { border-top: 0; }
+  li i { flex: none; width: 28px; height: 28px; border-radius: 8px; background: var(--ink); color: var(--bg); font-style: normal; font-weight: 700; font-size: 15px; display: flex; align-items: center; justify-content: center; }
+  .note { color: var(--soft); font-size: 15px; text-align: center; margin-top: 8px; }
+  footer { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--line); text-align: center; color: var(--soft); font-size: 13px; }
+  footer .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 16px; margin-bottom: 8px; }
+  footer a { color: var(--soft); }
+  footer p { margin: 0; }
+  li span { flex: 1; min-width: 0; }
+  li .shot { display: block; width: 100%; max-width: 420px; height: auto; margin-top: 10px; border-radius: 14px; border: 1px solid var(--line); }
+  li small { display: block; color: var(--soft); font-size: 15px; margin-top: 10px; }
+  li a { color: var(--ring); font-weight: 700; }
+  li b, li a { overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<main>
+  <div class="brand">
+    <img src="icon.png" alt="" onerror="this.remove()">
+    <div><b>Traty</b><span data-t="brand"></span></div>
+  </div>
+  <h1 data-t="title"></h1>
+  <p class="lead" data-t="lead"></p>
+  <h2 data-t="steps"></h2>
+  <div class="stage"><ol id="list"></ol></div>
+  <p class="note" data-t="hint"></p>
+</main>
+<script>
+  // Connecting ChatGPT (2026-12-25): on its website only – the phone app can't.
+  // Steps word for word as in the app (AssistantsSheet.js), the first – sync –
+  // only here. Pictures: chatgpt-steps/N.jpg, ChatGPT in English, no one's data.
+  var SHOTS = [0, 0, 1, 2, 3, 4, 5];
+  var TEXTS = {
+ "ru": {
+  "brand": "Учёт расходов",
+  "title": "Подключить ChatGPT",
+  "lead": "Нужен Traty Plus или Pro. Тариф ChatGPT подойдёт и бесплатный.",
+  "hint": "Кнопки на снимках – на английском. На вашем языке они могут называться иначе.",
+  "steps": "Шаги",
+  "list": [
+   "В Traty откройте «Настройки» → «ИИ-ассистенты» и включите синхронизацию – без неё ассистент увидит только общие бюджеты.",
+   "На компьютере откройте «chatgpt.com/plugins» и войдите в ChatGPT. В приложении на телефоне подключить нельзя.",
+   "Нажмите «Add» справа вверху → «Add custom MCP server».",
+   "Заполните: «Name» – Traty, «Connection» – https://api.traty.kz/mcp, «Authentication» – OAuth. Поставьте галочку внизу и нажмите «Create as a plugin».",
+   "Нажмите «Continue to Traty» и войдите тем же аккаунтом, что в приложении.",
+   "Нажмите «Разрешить» (Allow).",
+   "В новом чате наберите «@Traty», выберите Traty в списке и спросите, например: «Сколько я потратил на продукты в этом месяце?»"
+  ]
+ },
+ "kk": {
+  "brand": "Шығындарды есепке алу",
+  "title": "ChatGPT-ді қосу",
+  "lead": "Traty Plus немесе Pro қажет. ChatGPT-дің тегін тарифі де жарайды.",
+  "hint": "Суреттердегі батырмалар ағылшын тілінде. Сіздің тіліңізде олар басқаша аталуы мүмкін.",
+  "steps": "Қадамдар",
+  "list": [
+   "Traty-да «Баптаулар» → «ИИ-көмекшілер» бөлімін ашып, синхрондауды қосыңыз – онсыз көмекші тек ортақ бюджеттерді көреді.",
+   "Компьютерде «chatgpt.com/plugins» бетін ашып, ChatGPT-ге кіріңіз. Телефондағы қолданбада қосу мүмкін емес.",
+   "Жоғарғы оң жақтағы «Add» батырмасын басып, «Add custom MCP server» тармағын таңдаңыз.",
+   "Толтырыңыз: «Name» – Traty, «Connection» – https://api.traty.kz/mcp, «Authentication» – OAuth. Төмендегі құсбелгіні қойып, «Create as a plugin» батырмасын басыңыз.",
+   "«Continue to Traty» батырмасын басып, қолданбадағы аккаунтпен кіріңіз.",
+   "«Рұқсат беру» (Allow) батырмасын басыңыз.",
+   "Жаңа чатта «@Traty» деп теріп, тізімнен Traty-ды таңдаңыз да, сұраңыз, мысалы: «Осы айда азық-түлікке қанша жұмсадым?»"
+  ]
+ },
+ "en": {
+  "brand": "Expense tracker",
+  "title": "Connect ChatGPT",
+  "lead": "You need Traty Plus or Pro. The free ChatGPT plan is enough.",
+  "hint": "The buttons in the pictures are in English. In your language they may be named differently.",
+  "steps": "Steps",
+  "list": [
+   "In Traty open «Settings» → «AI assistants» and turn on sync – without it the assistant sees only shared budgets.",
+   "On a computer, open «chatgpt.com/plugins» and sign in to ChatGPT. It can't be connected in the phone app.",
+   "Click «Add» at the top right → «Add custom MCP server».",
+   "Fill in: «Name» – Traty, «Connection» – https://api.traty.kz/mcp, «Authentication» – OAuth. Tick the box at the bottom and click «Create as a plugin».",
+   "Click «Continue to Traty» and sign in with the same account as in the app.",
+   "Click «Allow».",
+   "In a new chat type «@Traty», pick Traty from the list and ask, for example: «How much did I spend on groceries this month?»"
+  ]
+ },
+ "es": {
+  "brand": "Control de gastos",
+  "title": "Conectar ChatGPT",
+  "lead": "Necesitas Traty Plus o Pro. El plan gratuito de ChatGPT es suficiente.",
+  "hint": "Los botones de las imágenes están en inglés. En tu idioma pueden llamarse de otra forma.",
+  "steps": "Pasos",
+  "list": [
+   "En Traty abre «Ajustes» → «Asistentes de IA» y activa la sincronización – sin ella el asistente solo ve los presupuestos compartidos.",
+   "En un ordenador, abre «chatgpt.com/plugins» e inicia sesión en ChatGPT. En la app del teléfono no se puede conectar.",
+   "Haz clic en «Add» arriba a la derecha → «Add custom MCP server».",
+   "Rellena: «Name» – Traty, «Connection» – https://api.traty.kz/mcp, «Authentication» – OAuth. Marca la casilla de abajo y haz clic en «Create as a plugin».",
+   "Haz clic en «Continue to Traty» e inicia sesión con la misma cuenta que en la app.",
+   "Haz clic en «Permitir» (Allow).",
+   "En un chat nuevo escribe «@Traty», elige Traty en la lista y pregunta, por ejemplo: «¿Cuánto he gastado en comida este mes?»"
+  ]
+ },
+ "pt": {
+  "brand": "Controle de gastos",
+  "title": "Conectar o ChatGPT",
+  "lead": "É preciso ter o Traty Plus ou Pro. O plano gratuito do ChatGPT já serve.",
+  "hint": "Os botões nas imagens estão em inglês. No seu idioma eles podem ter outro nome.",
+  "steps": "Passos",
+  "list": [
+   "No Traty abra «Ajustes» → «Assistentes de IA» e ative a sincronização – sem ela o assistente vê só os orçamentos compartilhados.",
+   "No computador, abra «chatgpt.com/plugins» e entre no ChatGPT. No app do celular não dá para conectar.",
+   "Clique em «Add» no canto superior direito → «Add custom MCP server».",
+   "Preencha: «Name» – Traty, «Connection» – https://api.traty.kz/mcp, «Authentication» – OAuth. Marque a caixa embaixo e clique em «Create as a plugin».",
+   "Clique em «Continue to Traty» e entre com a mesma conta do app.",
+   "Clique em «Permitir» (Allow).",
+   "Em um novo chat digite «@Traty», escolha Traty na lista e pergunte, por exemplo: «Quanto gastei com mercado este mês?»"
+  ]
+ },
+ "fr": {
+  "brand": "Suivi des dépenses",
+  "title": "Connecter ChatGPT",
+  "lead": "Il faut Traty Plus ou Pro. L'offre gratuite de ChatGPT suffit.",
+  "hint": "Les boutons sur les images sont en anglais. Dans votre langue, ils peuvent porter un autre nom.",
+  "steps": "Étapes",
+  "list": [
+   "Dans Traty, ouvrez «Réglages» → «Assistants IA» et activez la synchronisation – sans elle, l'assistant ne voit que les budgets partagés.",
+   "Sur un ordinateur, ouvrez «chatgpt.com/plugins» et connectez-vous à ChatGPT. La connexion est impossible dans l'app du téléphone.",
+   "Cliquez sur «Add» en haut à droite → «Add custom MCP server».",
+   "Remplissez : «Name» – Traty, «Connection» – https://api.traty.kz/mcp, «Authentication» – OAuth. Cochez la case en bas et cliquez sur «Create as a plugin».",
+   "Cliquez sur «Continue to Traty» et connectez-vous avec le même compte que dans l'app.",
+   "Cliquez sur «Autoriser» (Allow).",
+   "Dans un nouveau chat, tapez «@Traty», choisissez Traty dans la liste et demandez par exemple : «Combien ai-je dépensé en courses ce mois-ci ?»"
+  ]
+ },
+ "de": {
+  "brand": "Ausgaben-Tracker",
+  "title": "ChatGPT verbinden",
+  "lead": "Du brauchst Traty Plus oder Pro. Bei ChatGPT reicht der kostenlose Tarif.",
+  "hint": "Die Tasten auf den Bildern sind auf Englisch. In deiner Sprache können sie anders heißen.",
+  "steps": "Schritte",
+  "list": [
+   "Öffne in Traty «Einstellungen» → «KI-Assistenten» und schalte die Synchronisierung ein – ohne sie sieht der Assistent nur gemeinsame Budgets.",
+   "Öffne am Computer «chatgpt.com/plugins» und melde dich bei ChatGPT an. In der Handy-App geht das Verbinden nicht.",
+   "Klicke oben rechts auf «Add» → «Add custom MCP server».",
+   "Fülle aus: «Name» – Traty, «Connection» – https://api.traty.kz/mcp, «Authentication» – OAuth. Setze unten das Häkchen und klicke auf «Create as a plugin».",
+   "Klicke auf «Continue to Traty» und melde dich mit demselben Account wie in der App an.",
+   "Klicke auf «Erlauben» (Allow).",
+   "Tippe in einem neuen Chat «@Traty», wähle Traty in der Liste und frage zum Beispiel: «Wie viel habe ich diesen Monat für Lebensmittel ausgegeben?»"
+  ]
+ },
+ "it": {
+  "brand": "Monitoraggio spese",
+  "title": "Collega ChatGPT",
+  "lead": "Serve Traty Plus o Pro. Per ChatGPT basta il piano gratuito.",
+  "hint": "I pulsanti nelle immagini sono in inglese. Nella tua lingua possono chiamarsi diversamente.",
+  "steps": "Passaggi",
+  "list": [
+   "In Traty apri «Impostazioni» → «Assistenti IA» e attiva la sincronizzazione – senza, l'assistente vede solo i budget condivisi.",
+   "Sul computer apri «chatgpt.com/plugins» e accedi a ChatGPT. Dall'app del telefono non si può collegare.",
+   "Fai clic su «Add» in alto a destra → «Add custom MCP server».",
+   "Compila: «Name» – Traty, «Connection» – https://api.traty.kz/mcp, «Authentication» – OAuth. Spunta la casella in basso e fai clic su «Create as a plugin».",
+   "Fai clic su «Continue to Traty» e accedi con lo stesso account dell'app.",
+   "Fai clic su «Consenti» (Allow).",
+   "In una nuova chat scrivi «@Traty», scegli Traty dall'elenco e chiedi, per esempio: «Quanto ho speso per la spesa questo mese?»"
+  ]
+ },
+ "tr": {
+  "brand": "Harcama takibi",
+  "title": "ChatGPT'yi bağla",
+  "lead": "Traty Plus veya Pro gerekir. ChatGPT'nin ücretsiz planı yeterlidir.",
+  "hint": "Resimlerdeki düğmeler İngilizcedir. Sizin dilinizde adları farklı olabilir.",
+  "steps": "Adımlar",
+  "list": [
+   "Traty'de «Ayarlar» → «Yapay zekâ asistanları» bölümünü açın ve eşitlemeyi açın – o olmadan asistan yalnızca ortak bütçeleri görür.",
+   "Bilgisayarda «chatgpt.com/plugins» sayfasını açın ve ChatGPT'ye giriş yapın. Telefondaki uygulamadan bağlanamaz.",
+   "Sağ üstte «Add» → «Add custom MCP server» seçeneğine tıklayın.",
+   "Doldurun: «Name» – Traty, «Connection» – https://api.traty.kz/mcp, «Authentication» – OAuth. Alttaki kutuyu işaretleyin ve «Create as a plugin» düğmesine tıklayın.",
+   "«Continue to Traty» düğmesine tıklayın ve uygulamadaki hesapla giriş yapın.",
+   "«İzin ver» (Allow) düğmesine tıklayın.",
+   "Yeni bir sohbette «@Traty» yazın, listeden Traty'yi seçin ve sorun, örneğin: «Bu ay markete ne kadar harcadım?»"
+  ]
+ },
+ "pl": {
+  "brand": "Kontrola wydatków",
+  "title": "Połącz ChatGPT",
+  "lead": "Potrzebny jest Traty Plus lub Pro. W ChatGPT wystarczy darmowy plan.",
+  "hint": "Przyciski na obrazkach są po angielsku. W Twoim języku mogą nazywać się inaczej.",
+  "steps": "Kroki",
+  "list": [
+   "W Traty otwórz «Ustawienia» → «Asystenci AI» i włącz synchronizację – bez niej asystent widzi tylko wspólne budżety.",
+   "Na komputerze otwórz «chatgpt.com/plugins» i zaloguj się do ChatGPT. W aplikacji na telefonie nie da się połączyć.",
+   "Kliknij «Add» w prawym górnym rogu → «Add custom MCP server».",
+   "Wypełnij: «Name» – Traty, «Connection» – https://api.traty.kz/mcp, «Authentication» – OAuth. Zaznacz pole na dole i kliknij «Create as a plugin».",
+   "Kliknij «Continue to Traty» i zaloguj się tym samym kontem co w aplikacji.",
+   "Kliknij «Zezwól» (Allow).",
+   "W nowym czacie wpisz «@Traty», wybierz Traty z listy i zapytaj na przykład: «Ile wydano w tym miesiącu na zakupy spożywcze?»"
+  ]
+ },
+ "uk": {
+  "brand": "Облік витрат",
+  "title": "Підключити ChatGPT",
+  "lead": "Потрібен Traty Plus або Pro. Тариф ChatGPT підійде й безкоштовний.",
+  "hint": "Кнопки на знімках – англійською. Вашою мовою вони можуть називатися інакше.",
+  "steps": "Кроки",
+  "list": [
+   "У Traty відкрийте «Налаштування» → «ШІ-асистенти» і ввімкніть синхронізацію – без неї асистент побачить лише спільні бюджети.",
+   "На комп'ютері відкрийте «chatgpt.com/plugins» і увійдіть у ChatGPT. У застосунку на телефоні підключити не можна.",
+   "Натисніть «Add» праворуч угорі → «Add custom MCP server».",
+   "Заповніть: «Name» – Traty, «Connection» – https://api.traty.kz/mcp, «Authentication» – OAuth. Поставте галочку внизу й натисніть «Create as a plugin».",
+   "Натисніть «Continue to Traty» і увійдіть тим самим акаунтом, що в застосунку.",
+   "Натисніть «Дозволити» (Allow).",
+   "У новому чаті наберіть «@Traty», виберіть Traty у списку й запитайте, наприклад: «Скільки пішло на продукти цього місяця?»"
+  ]
+ },
+ "uz": {
+  "brand": "Xarajatlar hisobi",
+  "title": "ChatGPT’ni ulash",
+  "lead": "Traty Plus yoki Pro kerak. ChatGPT’ning bepul tarifi ham yetadi.",
+  "hint": "Rasmlardagi tugmalar ingliz tilida. Sizning tilingizda ular boshqacha nomlanishi mumkin.",
+  "steps": "Qadamlar",
+  "list": [
+   "Traty’da «Sozlamalar» → «SI yordamchilar» bo‘limini oching va sinxronlashni yoqing – usiz yordamchi faqat umumiy budjetlarni ko‘radi.",
+   "Kompyuterda «chatgpt.com/plugins» sahifasini oching va ChatGPT’ga kiring. Telefondagi ilovada ulab bo‘lmaydi.",
+   "Yuqori o‘ngdagi «Add» → «Add custom MCP server» ni bosing.",
+   "To‘ldiring: «Name» – Traty, «Connection» – https://api.traty.kz/mcp, «Authentication» – OAuth. Pastdagi katakchani belgilang va «Create as a plugin» ni bosing.",
+   "«Continue to Traty» ni bosing va ilovadagi akkaunt bilan kiring.",
+   "«Ruxsat berish» (Allow) ni bosing.",
+   "Yangi chatda «@Traty» deb yozing, ro‘yxatdan Traty’ni tanlang va so‘rang, masalan: «Bu oy oziq-ovqatga qancha sarfladim?»"
+  ]
+ },
+ "ky": {
+  "brand": "Чыгымдарды эсепке алуу",
+  "title": "ChatGPT'ни туташтыруу",
+  "lead": "Traty Plus же Pro керек. ChatGPT'нин акысыз тарифи да жарайт.",
+  "hint": "Сүрөттөрдөгү баскычтар англис тилинде. Сиздин тилде алар башкача аталышы мүмкүн.",
+  "steps": "Кадамдар",
+  "list": [
+   "Traty'да «Жөндөөлөр» → «ЖИ-жардамчылар» бөлүмүн ачып, шайкештирүүнү күйгүзүңүз – ансыз жардамчы жалпы бюджеттерди гана көрөт.",
+   "Компьютерде «chatgpt.com/plugins» барагын ачып, ChatGPT'ге кириңиз. Телефондогу колдонмодо туташтырууга болбойт.",
+   "Жогорку оң жактагы «Add» → «Add custom MCP server» баскычын басыңыз.",
+   "Толтуруңуз: «Name» – Traty, «Connection» – https://api.traty.kz/mcp, «Authentication» – OAuth. Ылдыйдагы белгини коюп, «Create as a plugin» баскычын басыңыз.",
+   "«Continue to Traty» баскычын басып, колдонмодогу аккаунт менен кириңиз.",
+   "«Уруксат берүү» (Allow) баскычын басыңыз.",
+   "Жаңы чатта «@Traty» деп жазып, тизмеден Traty'ны тандап, сураңыз, мисалы: «Бул айда азык-түлүккө канча жумшадым?»"
+  ]
+ },
+ "id": {
+  "brand": "Pencatat pengeluaran",
+  "title": "Hubungkan ChatGPT",
+  "lead": "Perlu Traty Plus atau Pro. Paket gratis ChatGPT sudah cukup.",
+  "hint": "Tombol pada gambar berbahasa Inggris. Dalam bahasa Anda namanya bisa berbeda.",
+  "steps": "Langkah",
+  "list": [
+   "Di Traty buka «Pengaturan» → «Asisten AI» dan aktifkan sinkronisasi – tanpanya asisten hanya melihat anggaran bersama.",
+   "Di komputer, buka «chatgpt.com/plugins» dan masuk ke ChatGPT. Tidak bisa dihubungkan di aplikasi ponsel.",
+   "Klik «Add» di kanan atas → «Add custom MCP server».",
+   "Isi: «Name» – Traty, «Connection» – https://api.traty.kz/mcp, «Authentication» – OAuth. Centang kotak di bawah lalu klik «Create as a plugin».",
+   "Klik «Continue to Traty» dan masuk dengan akun yang sama seperti di aplikasi.",
+   "Klik «Izinkan» (Allow).",
+   "Di chat baru ketik «@Traty», pilih Traty dari daftar lalu tanyakan, misalnya: «Berapa pengeluaran saya untuk belanja dapur bulan ini?»"
+  ]
+ },
+ "vi": {
+  "brand": "Quản lý chi tiêu",
+  "title": "Kết nối ChatGPT",
+  "lead": "Cần Traty Plus hoặc Pro. Gói ChatGPT miễn phí là đủ.",
+  "hint": "Các nút trong hình bằng tiếng Anh. Trong ngôn ngữ của bạn, tên có thể khác.",
+  "steps": "Các bước",
+  "list": [
+   "Trong Traty, mở «Cài đặt» → «Trợ lý AI» và bật đồng bộ – nếu không, trợ lý chỉ thấy các ngân sách chung.",
+   "Trên máy tính, mở «chatgpt.com/plugins» và đăng nhập ChatGPT. Không thể kết nối trong ứng dụng trên điện thoại.",
+   "Nhấp «Add» ở góc trên bên phải → «Add custom MCP server».",
+   "Điền: «Name» – Traty, «Connection» – https://api.traty.kz/mcp, «Authentication» – OAuth. Đánh dấu ô bên dưới rồi nhấp «Create as a plugin».",
+   "Nhấp «Continue to Traty» và đăng nhập bằng cùng tài khoản như trong ứng dụng.",
+   "Nhấp «Cho phép» (Allow).",
+   "Trong cuộc trò chuyện mới, gõ «@Traty», chọn Traty trong danh sách rồi hỏi, ví dụ: «Tháng này tôi đã chi bao nhiêu cho thực phẩm?»"
+  ]
+ },
+ "th": {
+  "brand": "บันทึกรายจ่าย",
+  "title": "เชื่อมต่อ ChatGPT",
+  "lead": "ต้องมี Traty Plus หรือ Pro ส่วน ChatGPT ใช้แพ็กเกจฟรีได้",
+  "hint": "ปุ่มในรูปเป็นภาษาอังกฤษ ในภาษาของคุณอาจใช้ชื่ออื่น",
+  "steps": "ขั้นตอน",
+  "list": [
+   "ใน Traty เปิด «การตั้งค่า» → «ผู้ช่วย AI» แล้วเปิดการซิงค์ – หากไม่เปิด ผู้ช่วยจะเห็นเฉพาะงบประมาณที่ใช้ร่วมกัน",
+   "บนคอมพิวเตอร์ เปิด «chatgpt.com/plugins» แล้วลงชื่อเข้าใช้ ChatGPT เชื่อมต่อในแอปบนโทรศัพท์ไม่ได้",
+   "คลิก «Add» ที่มุมขวาบน → «Add custom MCP server»",
+   "กรอก: «Name» – Traty, «Connection» – https://api.traty.kz/mcp, «Authentication» – OAuth ทำเครื่องหมายในช่องด้านล่าง แล้วคลิก «Create as a plugin»",
+   "คลิก «Continue to Traty» แล้วลงชื่อเข้าใช้ด้วยบัญชีเดียวกับในแอป",
+   "คลิก «อนุญาต» (Allow)",
+   "ในแชตใหม่ พิมพ์ «@Traty» เลือก Traty จากรายการ แล้วถาม เช่น «เดือนนี้ใช้เงินกับของชำไปเท่าไร»"
+  ]
+ },
+ "hi": {
+  "brand": "ख़र्च का हिसाब",
+  "title": "ChatGPT कनेक्ट करें",
+  "lead": "Traty Plus या Pro ज़रूरी है। ChatGPT का मुफ़्त प्लान काफ़ी है।",
+  "hint": "तस्वीरों में बटन अंग्रेज़ी में हैं। आपकी भाषा में उनके नाम अलग हो सकते हैं।",
+  "steps": "चरण",
+  "list": [
+   "Traty में «सेटिंग्स» → «AI सहायक» खोलें और सिंक चालू करें – इसके बिना सहायक को सिर्फ़ साझा बजट दिखेंगे।",
+   "कंप्यूटर पर «chatgpt.com/plugins» खोलें और ChatGPT में साइन इन करें। फ़ोन के ऐप में कनेक्ट नहीं किया जा सकता।",
+   "ऊपर दाईं ओर «Add» → «Add custom MCP server» पर क्लिक करें।",
+   "भरें: «Name» – Traty, «Connection» – https://api.traty.kz/mcp, «Authentication» – OAuth। नीचे के बॉक्स पर निशान लगाएँ और «Create as a plugin» पर क्लिक करें।",
+   "«Continue to Traty» पर क्लिक करें और ऐप वाले खाते से ही साइन इन करें।",
+   "«अनुमति दें» (Allow) पर क्लिक करें।",
+   "नई चैट में «@Traty» लिखें, सूची से Traty चुनें और पूछें, जैसे: «इस महीने किराने पर कितना ख़र्च हुआ?»"
+  ]
+ },
+ "ja": {
+  "brand": "家計簿",
+  "title": "ChatGPTを接続",
+  "lead": "Traty PlusまたはProが必要です。ChatGPTは無料プランで使えます。",
+  "hint": "画像のボタンは英語です。お使いの言語では名前が異なる場合があります。",
+  "steps": "手順",
+  "list": [
+   "Tratyで「設定」→「AIアシスタント」を開き、同期をオンにします。オフのままだと、アシスタントには共有の予算しか見えません。",
+   "パソコンで「chatgpt.com/plugins」を開き、ChatGPTにサインインします。スマートフォンのアプリでは接続できません。",
+   "右上の「Add」→「Add custom MCP server」をクリックします。",
+   "入力します：「Name」– Traty、「Connection」– https://api.traty.kz/mcp 、「Authentication」– OAuth。下のチェックボックスをオンにして「Create as a plugin」をクリックします。",
+   "「Continue to Traty」をクリックし、アプリと同じアカウントでサインインします。",
+   "「許可」（Allow）をクリックします。",
+   "新しいチャットで「@Traty」と入力し、一覧からTratyを選んで質問します。例：「今月、食料品にいくら使った？」"
+  ]
+ },
+ "ko": {
+  "brand": "지출 관리",
+  "title": "ChatGPT 연결",
+  "lead": "Traty Plus 또는 Pro가 필요합니다. ChatGPT는 무료 요금제로도 됩니다.",
+  "hint": "그림의 버튼은 영어입니다. 사용 중인 언어에서는 이름이 다를 수 있습니다.",
+  "steps": "단계",
+  "list": [
+   "Traty에서 «설정» → «AI 어시스턴트»를 열고 동기화를 켜세요 – 켜지 않으면 어시스턴트가 공유 예산만 볼 수 있습니다.",
+   "컴퓨터에서 «chatgpt.com/plugins»를 열고 ChatGPT에 로그인하세요. 휴대폰 앱에서는 연결할 수 없습니다.",
+   "오른쪽 위의 «Add» → «Add custom MCP server»를 클릭하세요.",
+   "입력하세요: «Name» – Traty, «Connection» – https://api.traty.kz/mcp, «Authentication» – OAuth. 아래 확인란을 선택하고 «Create as a plugin»을 클릭하세요.",
+   "«Continue to Traty»를 클릭하고 앱과 같은 계정으로 로그인하세요.",
+   "«허용»(Allow)을 클릭하세요.",
+   "새 채팅에서 «@Traty»를 입력하고 목록에서 Traty를 선택한 뒤 물어보세요. 예: «이번 달 식료품에 얼마를 썼어?»"
+  ]
+ },
+ "zh": {
+  "brand": "记账",
+  "title": "连接 ChatGPT",
+  "lead": "需要 Traty Plus 或 Pro。ChatGPT 免费版即可。",
+  "hint": "图片中的按钮为英文。在您的语言中名称可能不同。",
+  "steps": "步骤",
+  "list": [
+   "在 Traty 中打开“设置”→“AI 助手”并开启同步 – 否则助手只能看到共享预算。",
+   "在电脑上打开“chatgpt.com/plugins”并登录 ChatGPT。手机应用中无法连接。",
+   "点击右上角的“Add”→“Add custom MCP server”。",
+   "填写：“Name”– Traty，“Connection”– https://api.traty.kz/mcp ，“Authentication”– OAuth。勾选下方的复选框，然后点击“Create as a plugin”。",
+   "点击“Continue to Traty”，用与应用中相同的账号登录。",
+   "点击“允许”（Allow）。",
+   "在新聊天中输入“@Traty”，从列表中选择 Traty，然后提问，例如：“这个月我买食品杂货花了多少？”"
+  ]
+ }
+};
+  var asked = new URLSearchParams(location.search).get("lang");
+  var phone = (navigator.language || "en").slice(0, 2);
+  var lang = TEXTS[asked] ? asked : TEXTS[phone] ? phone : "en";
+  var T = TEXTS[lang];
+  document.documentElement.lang = lang;
+  TratySite.mount({ page: "chatgpt", lang: lang });
+  document.title = "Traty – " + T.title;
+  document.querySelectorAll("[data-t]").forEach(function (el) { el.textContent = T[el.getAttribute("data-t")]; });
+  // What to press, in quotes, set in bold; the two addresses are links.
+  function filled(text) {
+    var out = document.createDocumentFragment();
+    text.split(/([«“「][^»”」]*[»”」]|https:\/\/\S+\/mcp)/).forEach(function (part, i) {
+      if (!part) return;
+      if (!(i % 2)) return out.appendChild(document.createTextNode(part));
+      var bare = part.replace(/[«»“”「」]/g, "");
+      var node = document.createElement(bare === "chatgpt.com/plugins" ? "a" : "b");
+      if (node.href !== undefined) { node.href = "https://" + bare; node.target = "_blank"; node.rel = "noopener"; node.textContent = bare; }
+      else node.textContent = part;
+      out.appendChild(node);
+    });
+    return out;
+  }
+  T.list.forEach(function (step, i) {
+    var li = document.createElement("li");
+    var num = document.createElement("i"); num.textContent = i + 1; li.appendChild(num);
+    var span = document.createElement("span"); span.appendChild(filled(step));
+    if (SHOTS[i]) { var img = document.createElement("img"); img.className = "shot"; img.alt = ""; img.src = "chatgpt-steps/" + SHOTS[i] + ".jpg"; span.appendChild(img); }
+    li.appendChild(span);
+    document.getElementById("list").appendChild(li);
+  });
+</script>
+</body>
+</html>
