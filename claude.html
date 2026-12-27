@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Safari's banner over the page: Traty's icon, name and «Открыть / Загрузить» (Smart App Banner). -->
+<meta name="apple-itunes-app" content="app-id=6825177056">
+<title>Traty – Подключить Claude</title>
+<link rel="stylesheet" href="site.css">
+<script src="site.js"></script>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.45 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
+  main { max-width: 560px; margin: 0 auto; padding: 24px 16px 48px; }
+  .brand { display: flex; align-items: center; gap: 12px; margin-bottom: 28px; }
+  .brand img { width: 52px; height: 52px; border-radius: 12px; }
+  .brand b { display: block; font-size: 20px; }
+  .brand span { color: var(--soft); font-size: 15px; }
+  h1 { font-size: 34px; line-height: 1.1; letter-spacing: -0.6px; margin: 0 0 12px; }
+  h2 { font-size: 22px; margin: 32px 0 12px; }
+  .lead { color: var(--soft); margin: 0 0 24px; }
+  .hint { color: var(--soft); font-size: 15px; text-align: center; margin: 12px 0 0; }
+  .stage { background: var(--card); border-radius: 16px; padding: 4px 16px; margin-bottom: 16px; }
+  ol { list-style: none; margin: 0; padding: 0; }
+  li { display: flex; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); }
+  li:first-child { border-top: 0; }
+  li i { flex: none; width: 28px; height: 28px; border-radius: 8px; background: var(--ink); color: var(--bg); font-style: normal; font-weight: 700; font-size: 15px; display: flex; align-items: center; justify-content: center; }
+  .note { color: var(--soft); font-size: 15px; text-align: center; margin-top: 8px; }
+  footer { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--line); text-align: center; color: var(--soft); font-size: 13px; }
+  footer .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 16px; margin-bottom: 8px; }
+  footer a { color: var(--soft); }
+  footer p { margin: 0; }
+  li span { flex: 1; min-width: 0; }
+  li .shot { display: block; width: 100%; max-width: 420px; height: auto; margin-top: 10px; border-radius: 14px; border: 1px solid var(--line); }
+  li small { display: block; color: var(--soft); font-size: 15px; margin-top: 10px; }
+  li a { color: var(--ring); font-weight: 700; }
+  li b, li a { overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<main>
+  <div class="brand">
+    <img src="icon.png" alt="" onerror="this.remove()">
+    <div><b>Traty</b><span data-t="brand"></span></div>
+  </div>
+  <h1 data-t="title"></h1>
+  <p class="lead" data-t="lead"></p>
+  <h2 data-t="steps"></h2>
+  <div class="stage"><ol id="list"></ol></div>
+  <p class="note" data-t="refresh"></p>
+  <p class="note" data-t="hint"></p>
+</main>
+<script>
+  // Connecting Claude (2026-12-27, the owner's screens): in its phone app. Steps
+  // word for word as in the app (AssistantsSheet.js), the first – sync – only
+  // here. Pictures: claude-steps/N.jpg, Claude in English, no names or emails.
+  var SHOTS = [0, 1, 2, 3, 4, 5, 6, 7, 0];
+  var TEXTS = {
+ "ru": {
+  "brand": "Учёт расходов",
+  "title": "Подключить Claude",
+  "lead": "Нужен Traty Plus или Pro.",
+  "hint": "Кнопки на снимках – на английском. На вашем языке они могут называться иначе.",
+  "refresh": "Claude отвечает, что не может добавить запись? Включите «Разрешить запись» в Traty, затем в Claude откройте «Settings» → «Plugins» → Traty, нажмите кнопку обновления справа вверху и начните новый чат.",
+  "steps": "Шаги",
+  "list": [
+   "В Traty откройте «Настройки» → «ИИ-ассистенты» и включите синхронизацию – без неё ассистент увидит только общие бюджеты.",
+   "В приложении Claude откройте меню слева вверху → «Settings» → «Plugins».",
+   "Нажмите «+» справа вверху → «Add custom connector».",
+   "Вставьте в «Server URL» адрес https://api.traty.kz/mcp и нажмите «Continue».",
+   "Ничего не меняйте и нажмите «Add».",
+   "В списке рядом с Traty нажмите «Connect», затем «Continue».",
+   "Войдите тем же аккаунтом, что в приложении Traty.",
+   "Нажмите «Разрешить» (Allow).",
+   "В новом чате спросите, например: «Сколько я потратил на продукты в этом месяце?». Если Claude попросит доступ к Traty – разрешите."
+  ]
+ },
+ "kk": {
+  "brand": "Шығындарды есепке алу",
+  "title": "Claude-ты қосу",
+  "lead": "Traty Plus немесе Pro қажет.",
+  "hint": "Суреттердегі батырмалар ағылшын тілінде. Сіздің тіліңізде олар басқаша аталуы мүмкін.",
+  "refresh": "Claude жазба қоса алмаймын деп жауап берсе, Traty-да «Жазба қосуға рұқсат» параметрін қосыңыз, содан кейін Claude-та «Settings» → «Plugins» → Traty бөлімін ашып, оң жақ жоғарыдағы жаңарту батырмасын басыңыз да, жаңа чат бастаңыз.",
+  "steps": "Қадамдар",
+  "list": [
+   "Traty-да «Баптаулар» → «ИИ-көмекшілер» бөлімін ашып, синхрондауды қосыңыз – онсыз көмекші тек ортақ бюджеттерді көреді.",
+   "Claude қолданбасында сол жақ жоғарыдағы мәзірді ашып, «Settings» → «Plugins» бөліміне кіріңіз.",
+   "Оң жақ жоғарыдағы «+» → «Add custom connector» батырмасын басыңыз.",
+   "«Server URL» өрісіне https://api.traty.kz/mcp мекенжайын қойып, «Continue» батырмасын басыңыз.",
+   "Ештеңені өзгертпей, «Add» батырмасын басыңыз.",
+   "Тізімде Traty жанындағы «Connect», содан кейін «Continue» батырмасын басыңыз.",
+   "Traty қолданбасындағы аккаунтпен кіріңіз.",
+   "«Рұқсат беру» (Allow) батырмасын басыңыз.",
+   "Жаңа чатта сұраңыз, мысалы: «Осы айда азық-түлікке қанша жұмсадым?». Claude Traty-ға рұқсат сұраса – рұқсат беріңіз."
+  ]
+ },
+ "en": {
+  "brand": "Expense tracker",
+  "title": "Connect Claude",
+  "lead": "You need Traty Plus or Pro.",
+  "hint": "The buttons in the pictures are in English. In your language they may be named differently.",
+  "refresh": "Claude says it can't add an entry? Turn on «Allow adding entries» in Traty, then in Claude open «Settings» → «Plugins» → Traty, tap the refresh button at the top right and start a new chat.",
+  "steps": "Steps",
+  "list": [
+   "In Traty open «Settings» → «AI assistants» and turn on sync – without it the assistant sees only shared budgets.",
+   "In the Claude app open the menu at the top left → «Settings» → «Plugins».",
+   "Tap «+» at the top right → «Add custom connector».",
+   "Paste https://api.traty.kz/mcp into «Server URL» and tap «Continue».",
+   "Change nothing and tap «Add».",
+   "Next to Traty in the list tap «Connect», then «Continue».",
+   "Sign in with the same account as in the Traty app.",
+   "Click «Allow».",
+   "In a new chat ask, for example: «How much did I spend on groceries this month?». If Claude asks for access to Traty, allow it."
+  ]
+ },
+ "es": {
+  "brand": "Control de gastos",
+  "title": "Conectar Claude",
+  "lead": "Necesitas Traty Plus o Pro.",
+  "hint": "Los botones de las imágenes están en inglés. En tu idioma pueden llamarse de otra forma.",
+  "refresh": "¿Claude dice que no puede añadir un registro? Activa «Permitir añadir registros» en Traty, luego abre en Claude «Settings» → «Plugins» → Traty, toca el botón de actualizar arriba a la derecha y empieza un chat nuevo.",
+  "steps": "Pasos",
+  "list": [
+   "En Traty abre «Ajustes» → «Asistentes de IA» y activa la sincronización – sin ella el asistente solo ve los presupuestos compartidos.",
+   "En la app de Claude abre el menú de arriba a la izquierda → «Settings» → «Plugins».",
+   "Toca «+» arriba a la derecha → «Add custom connector».",
+   "Pega https://api.traty.kz/mcp en «Server URL» y toca «Continue».",
+   "No cambies nada y toca «Add».",
+   "Junto a Traty en la lista toca «Connect» y luego «Continue».",
+   "Inicia sesión con la misma cuenta que en la app Traty.",
+   "Haz clic en «Permitir» (Allow).",
+   "En un chat nuevo pregunta, por ejemplo: «¿Cuánto he gastado en comida este mes?». Si Claude pide acceso a Traty, permítelo."
+  ]
+ },
+ "pt": {
+  "brand": "Controle de gastos",
+  "title": "Conectar o Claude",
+  "lead": "É preciso ter o Traty Plus ou Pro.",
+  "hint": "Os botões nas imagens estão em inglês. No seu idioma eles podem ter outro nome.",
+  "refresh": "O Claude diz que não pode adicionar um registro? Ative «Permitir adicionar registros» no Traty, depois abra no Claude «Settings» → «Plugins» → Traty, toque no botão de atualizar no canto superior direito e comece um novo chat.",
+  "steps": "Passos",
+  "list": [
+   "No Traty abra «Ajustes» → «Assistentes de IA» e ative a sincronização – sem ela o assistente vê só os orçamentos compartilhados.",
+   "No app do Claude, abra o menu no canto superior esquerdo → «Settings» → «Plugins».",
+   "Toque em «+» no canto superior direito → «Add custom connector».",
+   "Cole https://api.traty.kz/mcp em «Server URL» e toque em «Continue».",
+   "Não altere nada e toque em «Add».",
+   "Ao lado de Traty na lista, toque em «Connect» e depois em «Continue».",
+   "Entre com a mesma conta do app Traty.",
+   "Clique em «Permitir» (Allow).",
+   "Em um novo chat, pergunte, por exemplo: «Quanto gastei com mercado este mês?». Se o Claude pedir acesso ao Traty, permita."
+  ]
+ },
+ "fr": {
+  "brand": "Suivi des dépenses",
+  "title": "Connecter Claude",
+  "lead": "Il faut Traty Plus ou Pro.",
+  "hint": "Les boutons sur les images sont en anglais. Dans votre langue, ils peuvent porter un autre nom.",
+  "refresh": "Claude répond qu'il ne peut pas ajouter d'opération ? Activez «Autoriser l'ajout d'opérations» dans Traty, puis ouvrez dans Claude «Settings» → «Plugins» → Traty, touchez le bouton d'actualisation en haut à droite et commencez une nouvelle discussion.",
+  "steps": "Étapes",
+  "list": [
+   "Dans Traty, ouvrez «Réglages» → «Assistants IA» et activez la synchronisation – sans elle, l'assistant ne voit que les budgets partagés.",
+   "Dans l'app Claude, ouvrez le menu en haut à gauche → «Settings» → «Plugins».",
+   "Touchez «+» en haut à droite → «Add custom connector».",
+   "Collez https://api.traty.kz/mcp dans «Server URL» et touchez «Continue».",
+   "Ne changez rien et touchez «Add».",
+   "À côté de Traty dans la liste, touchez «Connect», puis «Continue».",
+   "Connectez-vous avec le même compte que dans l'app Traty.",
+   "Cliquez sur «Autoriser» (Allow).",
+   "Dans une nouvelle discussion, demandez par exemple : «Combien ai-je dépensé en courses ce mois-ci ?». Si Claude demande l'accès à Traty, autorisez-le."
+  ]
+ },
+ "de": {
+  "brand": "Ausgaben-Tracker",
+  "title": "Claude verbinden",
+  "lead": "Du brauchst Traty Plus oder Pro.",
+  "hint": "Die Tasten auf den Bildern sind auf Englisch. In deiner Sprache können sie anders heißen.",
+  "refresh": "Claude sagt, es kann keinen Eintrag hinzufügen? Schalte in Traty «Einträge hinzufügen erlauben» ein, öffne dann in Claude «Settings» → «Plugins» → Traty, tippe oben rechts auf die Aktualisieren-Taste und beginne einen neuen Chat.",
+  "steps": "Schritte",
+  "list": [
+   "Öffne in Traty «Einstellungen» → «KI-Assistenten» und schalte die Synchronisierung ein – ohne sie sieht der Assistent nur gemeinsame Budgets.",
+   "Öffne in der Claude-App das Menü oben links → «Settings» → «Plugins».",
+   "Tippe oben rechts auf «+» → «Add custom connector».",
+   "Füge https://api.traty.kz/mcp bei «Server URL» ein und tippe auf «Continue».",
+   "Ändere nichts und tippe auf «Add».",
+   "Tippe in der Liste neben Traty auf «Connect», dann auf «Continue».",
+   "Melde dich mit demselben Account wie in der Traty-App an.",
+   "Klicke auf «Erlauben» (Allow).",
+   "Frage in einem neuen Chat zum Beispiel: «Wie viel habe ich diesen Monat für Lebensmittel ausgegeben?». Wenn Claude Zugriff auf Traty möchte, erlaube es."
+  ]
+ },
+ "it": {
+  "brand": "Monitoraggio spese",
+  "title": "Collega Claude",
+  "lead": "Serve Traty Plus o Pro.",
+  "hint": "I pulsanti nelle immagini sono in inglese. Nella tua lingua possono chiamarsi diversamente.",
+  "refresh": "Claude dice che non può aggiungere una voce? Attiva «Consenti di aggiungere voci» in Traty, poi in Claude apri «Settings» → «Plugins» → Traty, tocca il pulsante di aggiornamento in alto a destra e inizia una nuova chat.",
+  "steps": "Passaggi",
+  "list": [
+   "In Traty apri «Impostazioni» → «Assistenti IA» e attiva la sincronizzazione – senza, l'assistente vede solo i budget condivisi.",
+   "Nell'app Claude apri il menu in alto a sinistra → «Settings» → «Plugins».",
+   "Tocca «+» in alto a destra → «Add custom connector».",
+   "Incolla https://api.traty.kz/mcp in «Server URL» e tocca «Continue».",
+   "Non cambiare nulla e tocca «Add».",
+   "Accanto a Traty nell'elenco tocca «Connect», poi «Continue».",
+   "Accedi con lo stesso account dell'app Traty.",
+   "Fai clic su «Consenti» (Allow).",
+   "In una nuova chat chiedi, per esempio: «Quanto ho speso per la spesa questo mese?». Se Claude chiede l'accesso a Traty, consentilo."
+  ]
+ },
+ "tr": {
+  "brand": "Harcama takibi",
+  "title": "Claude'u bağla",
+  "lead": "Traty Plus veya Pro gerekir.",
+  "hint": "Resimlerdeki düğmeler İngilizcedir. Sizin dilinizde adları farklı olabilir.",
+  "refresh": "Claude kayıt ekleyemediğini mi söylüyor? Traty'de «Kayıt eklemeye izin ver» seçeneğini açın, sonra Claude'da «Settings» → «Plugins» → Traty bölümünü açın, sağ üstteki yenileme düğmesine dokunun ve yeni bir sohbet başlatın.",
+  "steps": "Adımlar",
+  "list": [
+   "Traty'de «Ayarlar» → «Yapay zekâ asistanları» bölümünü açın ve eşitlemeyi açın – o olmadan asistan yalnızca ortak bütçeleri görür.",
+   "Claude uygulamasında sol üstteki menüyü açın → «Settings» → «Plugins».",
+   "Sağ üstte «+» → «Add custom connector» seçeneğine dokunun.",
+   "«Server URL» alanına https://api.traty.kz/mcp adresini yapıştırın ve «Continue» düğmesine dokunun.",
+   "Hiçbir şeyi değiştirmeden «Add» düğmesine dokunun.",
+   "Listede Traty'nin yanındaki «Connect», ardından «Continue» düğmesine dokunun.",
+   "Traty uygulamasındaki hesapla giriş yapın.",
+   "«İzin ver» (Allow) düğmesine tıklayın.",
+   "Yeni bir sohbette sorun, örneğin: «Bu ay markete ne kadar harcadım?». Claude Traty'ye erişim isterse izin verin."
+  ]
+ },
+ "pl": {
+  "brand": "Kontrola wydatków",
+  "title": "Połącz Claude",
+  "lead": "Potrzebny jest Traty Plus lub Pro.",
+  "hint": "Przyciski na obrazkach są po angielsku. W Twoim języku mogą nazywać się inaczej.",
+  "refresh": "Claude odpowiada, że nie może dodać wpisu? Włącz «Zezwól na dodawanie wpisów» w Traty, potem w Claude otwórz «Settings» → «Plugins» → Traty, stuknij przycisk odświeżania w prawym górnym rogu i zacznij nowy czat.",
+  "steps": "Kroki",
+  "list": [
+   "W Traty otwórz «Ustawienia» → «Asystenci AI» i włącz synchronizację – bez niej asystent widzi tylko wspólne budżety.",
+   "W aplikacji Claude otwórz menu w lewym górnym rogu → «Settings» → «Plugins».",
+   "Stuknij «+» w prawym górnym rogu → «Add custom connector».",
+   "Wklej https://api.traty.kz/mcp w polu «Server URL» i stuknij «Continue».",
+   "Niczego nie zmieniaj i stuknij «Add».",
+   "Na liście obok Traty stuknij «Connect», a potem «Continue».",
+   "Zaloguj się tym samym kontem co w aplikacji Traty.",
+   "Kliknij «Zezwól» (Allow).",
+   "W nowym czacie zapytaj na przykład: «Ile wydano w tym miesiącu na zakupy spożywcze?». Jeśli Claude poprosi o dostęp do Traty, zezwól."
+  ]
+ },
+ "uk": {
+  "brand": "Облік витрат",
+  "title": "Підключити Claude",
+  "lead": "Потрібен Traty Plus або Pro.",
+  "hint": "Кнопки на знімках – англійською. Вашою мовою вони можуть називатися інакше.",
+  "refresh": "Claude відповідає, що не може додати запис? Увімкніть «Дозволити додавати записи» в Traty, потім у Claude відкрийте «Settings» → «Plugins» → Traty, натисніть кнопку оновлення праворуч угорі й почніть новий чат.",
+  "steps": "Кроки",
+  "list": [
+   "У Traty відкрийте «Налаштування» → «ШІ-асистенти» і ввімкніть синхронізацію – без неї асистент побачить лише спільні бюджети.",
+   "У застосунку Claude відкрийте меню ліворуч угорі → «Settings» → «Plugins».",
+   "Натисніть «+» праворуч угорі → «Add custom connector».",
+   "Вставте в «Server URL» адресу https://api.traty.kz/mcp і натисніть «Continue».",
+   "Нічого не змінюйте й натисніть «Add».",
+   "У списку поруч із Traty натисніть «Connect», потім «Continue».",
+   "Увійдіть тим самим акаунтом, що в застосунку Traty.",
+   "Натисніть «Дозволити» (Allow).",
+   "У новому чаті запитайте, наприклад: «Скільки пішло на продукти цього місяця?». Якщо Claude попросить доступ до Traty – дозвольте."
+  ]
+ },
+ "uz": {
+  "brand": "Xarajatlar hisobi",
+  "title": "Claude’ni ulash",
+  "lead": "Traty Plus yoki Pro kerak.",
+  "hint": "Rasmlardagi tugmalar ingliz tilida. Sizning tilingizda ular boshqacha nomlanishi mumkin.",
+  "refresh": "Claude yozuv qo‘sha olmayman desa, Traty’da «Yozuv qo'shishga ruxsat»ni yoqing, so‘ng Claude’da «Settings» → «Plugins» → Traty bo‘limini ochib, o‘ng yuqoridagi yangilash tugmasini bosing va yangi chat boshlang.",
+  "steps": "Qadamlar",
+  "list": [
+   "Traty’da «Sozlamalar» → «SI yordamchilar» bo‘limini oching va sinxronlashni yoqing – usiz yordamchi faqat umumiy budjetlarni ko‘radi.",
+   "Claude ilovasida chap yuqoridagi menyuni oching → «Settings» → «Plugins».",
+   "O‘ng yuqoridagi «+» → «Add custom connector» ni bosing.",
+   "«Server URL» maydoniga https://api.traty.kz/mcp manzilini joylang va «Continue» ni bosing.",
+   "Hech narsani o‘zgartirmay, «Add» ni bosing.",
+   "Ro‘yxatda Traty yonidagi «Connect», so‘ng «Continue» ni bosing.",
+   "Traty ilovasidagi akkaunt bilan kiring.",
+   "«Ruxsat berish» (Allow) ni bosing.",
+   "Yangi chatda so‘rang, masalan: «Bu oy oziq-ovqatga qancha sarfladim?». Claude Traty’ga ruxsat so‘rasa – ruxsat bering."
+  ]
+ },
+ "ky": {
+  "brand": "Чыгымдарды эсепке алуу",
+  "title": "Claude'ду туташтыруу",
+  "lead": "Traty Plus же Pro керек.",
+  "hint": "Сүрөттөрдөгү баскычтар англис тилинде. Сиздин тилде алар башкача аталышы мүмкүн.",
+  "refresh": "Claude жазуу кошо албайм десе, Traty'де «Жазуу кошууга уруксат» дегенди күйгүзүңүз, андан кийин Claude'до «Settings» → «Plugins» → Traty бөлүмүн ачып, жогорку оң бурчтагы жаңыртуу баскычын басып, жаңы чат баштаңыз.",
+  "steps": "Кадамдар",
+  "list": [
+   "Traty'да «Жөндөөлөр» → «ЖИ-жардамчылар» бөлүмүн ачып, шайкештирүүнү күйгүзүңүз – ансыз жардамчы жалпы бюджеттерди гана көрөт.",
+   "Claude колдонмосунда жогорку сол бурчтагы менюну ачыңыз → «Settings» → «Plugins».",
+   "Жогорку оң бурчтагы «+» → «Add custom connector» баскычын басыңыз.",
+   "«Server URL» талаасына https://api.traty.kz/mcp дарегин коюп, «Continue» баскычын басыңыз.",
+   "Эч нерсени өзгөртпөй, «Add» баскычын басыңыз.",
+   "Тизмеде Traty'нын жанындагы «Connect», андан кийин «Continue» баскычын басыңыз.",
+   "Traty колдонмосундагы аккаунт менен кириңиз.",
+   "«Уруксат берүү» (Allow) баскычын басыңыз.",
+   "Жаңы чатта сураңыз, мисалы: «Бул айда азык-түлүккө канча жумшадым?». Claude Traty'га уруксат сураса – уруксат бериңиз."
+  ]
+ },
+ "id": {
+  "brand": "Pencatat pengeluaran",
+  "title": "Hubungkan Claude",
+  "lead": "Perlu Traty Plus atau Pro.",
+  "hint": "Tombol pada gambar berbahasa Inggris. Dalam bahasa Anda namanya bisa berbeda.",
+  "refresh": "Claude bilang tidak bisa menambah catatan? Aktifkan «Izinkan menambah catatan» di Traty, lalu di Claude buka «Settings» → «Plugins» → Traty, ketuk tombol segarkan di kanan atas, dan mulai chat baru.",
+  "steps": "Langkah",
+  "list": [
+   "Di Traty buka «Pengaturan» → «Asisten AI» dan aktifkan sinkronisasi – tanpanya asisten hanya melihat anggaran bersama.",
+   "Di aplikasi Claude, buka menu di kiri atas → «Settings» → «Plugins».",
+   "Ketuk «+» di kanan atas → «Add custom connector».",
+   "Tempel https://api.traty.kz/mcp di «Server URL» lalu ketuk «Continue».",
+   "Jangan ubah apa pun, ketuk «Add».",
+   "Di sebelah Traty dalam daftar, ketuk «Connect», lalu «Continue».",
+   "Masuk dengan akun yang sama seperti di aplikasi Traty.",
+   "Klik «Izinkan» (Allow).",
+   "Di chat baru tanyakan, misalnya: «Berapa pengeluaran saya untuk belanja dapur bulan ini?». Jika Claude meminta akses ke Traty, izinkan."
+  ]
+ },
+ "vi": {
+  "brand": "Quản lý chi tiêu",
+  "title": "Kết nối Claude",
+  "lead": "Cần Traty Plus hoặc Pro.",
+  "hint": "Các nút trong hình bằng tiếng Anh. Trong ngôn ngữ của bạn, tên có thể khác.",
+  "refresh": "Claude nói không thể thêm giao dịch? Bật «Cho phép thêm giao dịch» trong Traty, rồi trong Claude mở «Settings» → «Plugins» → Traty, chạm nút làm mới ở góc trên bên phải và bắt đầu cuộc trò chuyện mới.",
+  "steps": "Các bước",
+  "list": [
+   "Trong Traty, mở «Cài đặt» → «Trợ lý AI» và bật đồng bộ – nếu không, trợ lý chỉ thấy các ngân sách chung.",
+   "Trong ứng dụng Claude, mở menu ở góc trên bên trái → «Settings» → «Plugins».",
+   "Chạm «+» ở góc trên bên phải → «Add custom connector».",
+   "Dán https://api.traty.kz/mcp vào «Server URL» rồi chạm «Continue».",
+   "Không thay đổi gì, chạm «Add».",
+   "Bên cạnh Traty trong danh sách, chạm «Connect», rồi «Continue».",
+   "Đăng nhập bằng cùng tài khoản như trong ứng dụng Traty.",
+   "Nhấp «Cho phép» (Allow).",
+   "Trong cuộc trò chuyện mới, hãy hỏi, ví dụ: «Tháng này tôi đã chi bao nhiêu cho thực phẩm?». Nếu Claude xin quyền truy cập Traty, hãy cho phép."
+  ]
+ },
+ "th": {
+  "brand": "บันทึกรายจ่าย",
+  "title": "เชื่อมต่อ Claude",
+  "lead": "ต้องมี Traty Plus หรือ Pro",
+  "hint": "ปุ่มในรูปเป็นภาษาอังกฤษ ในภาษาของคุณอาจใช้ชื่ออื่น",
+  "refresh": "Claude บอกว่าเพิ่มรายการไม่ได้ใช่ไหม เปิด «อนุญาตให้เพิ่มรายการ» ใน Traty แล้วใน Claude เปิด «Settings» → «Plugins» → Traty แตะปุ่มรีเฟรชที่มุมขวาบน จากนั้นเริ่มแชตใหม่",
+  "steps": "ขั้นตอน",
+  "list": [
+   "ใน Traty เปิด «การตั้งค่า» → «ผู้ช่วย AI» แล้วเปิดการซิงค์ – หากไม่เปิด ผู้ช่วยจะเห็นเฉพาะงบประมาณที่ใช้ร่วมกัน",
+   "ในแอป Claude เปิดเมนูที่มุมซ้ายบน → «Settings» → «Plugins»",
+   "แตะ «+» ที่มุมขวาบน → «Add custom connector»",
+   "วาง https://api.traty.kz/mcp ใน «Server URL» แล้วแตะ «Continue»",
+   "ไม่ต้องเปลี่ยนอะไร แตะ «Add»",
+   "ในรายการ แตะ «Connect» ข้าง Traty แล้วแตะ «Continue»",
+   "ลงชื่อเข้าใช้ด้วยบัญชีเดียวกับในแอป Traty",
+   "คลิก «อนุญาต» (Allow)",
+   "ในแชตใหม่ ถามได้เลย เช่น «เดือนนี้ใช้เงินกับของชำไปเท่าไร» หาก Claude ขอเข้าถึง Traty ให้อนุญาต"
+  ]
+ },
+ "hi": {
+  "brand": "ख़र्च का हिसाब",
+  "title": "Claude कनेक्ट करें",
+  "lead": "Traty Plus या Pro ज़रूरी है।",
+  "hint": "तस्वीरों में बटन अंग्रेज़ी में हैं। आपकी भाषा में उनके नाम अलग हो सकते हैं।",
+  "refresh": "Claude कहता है कि एंट्री नहीं जोड़ सकता? Traty में «एंट्री जोड़ने की अनुमति» चालू करें, फिर Claude में «Settings» → «Plugins» → Traty खोलें, ऊपर दाईं ओर रीफ़्रेश बटन पर टैप करें और नई चैट शुरू करें।",
+  "steps": "चरण",
+  "list": [
+   "Traty में «सेटिंग्स» → «AI सहायक» खोलें और सिंक चालू करें – इसके बिना सहायक को सिर्फ़ साझा बजट दिखेंगे।",
+   "Claude ऐप में ऊपर बाईं ओर का मेन्यू खोलें → «Settings» → «Plugins»।",
+   "ऊपर दाईं ओर «+» → «Add custom connector» पर टैप करें।",
+   "«Server URL» में https://api.traty.kz/mcp पेस्ट करें और «Continue» पर टैप करें।",
+   "कुछ न बदलें और «Add» पर टैप करें।",
+   "सूची में Traty के पास «Connect», फिर «Continue» पर टैप करें।",
+   "Traty ऐप वाले खाते से ही साइन इन करें।",
+   "«अनुमति दें» (Allow) पर क्लिक करें।",
+   "नई चैट में पूछें, जैसे: «इस महीने किराने पर कितना ख़र्च हुआ?». अगर Claude Traty की अनुमति माँगे, तो दे दें।"
+  ]
+ },
+ "ja": {
+  "brand": "家計簿",
+  "title": "Claudeを接続",
+  "lead": "Traty PlusまたはProが必要です。",
+  "hint": "画像のボタンは英語です。お使いの言語では名前が異なる場合があります。",
+  "refresh": "Claudeに記録を追加できないと言われたら、Tratyで「記録の追加を許可」をオンにし、Claudeで「Settings」→「Plugins」→ Tratyを開いて右上の更新ボタンをタップしてから、新しいチャットを始めてください。",
+  "steps": "手順",
+  "list": [
+   "Tratyで「設定」→「AIアシスタント」を開き、同期をオンにします。オフのままだと、アシスタントには共有の予算しか見えません。",
+   "Claudeアプリで左上のメニューを開き、「Settings」→「Plugins」に進みます。",
+   "右上の「+」→「Add custom connector」をタップします。",
+   "「Server URL」に https://api.traty.kz/mcp を貼り付け、「Continue」をタップします。",
+   "何も変更せずに「Add」をタップします。",
+   "一覧のTratyの横にある「Connect」、続いて「Continue」をタップします。",
+   "Tratyアプリと同じアカウントでサインインします。",
+   "「許可」（Allow）をクリックします。",
+   "新しいチャットで質問します。例：「今月、食料品にいくら使った？」。ClaudeがTratyへのアクセスを求めたら、許可してください。"
+  ]
+ },
+ "ko": {
+  "brand": "지출 관리",
+  "title": "Claude 연결",
+  "lead": "Traty Plus 또는 Pro가 필요합니다.",
+  "hint": "그림의 버튼은 영어입니다. 사용 중인 언어에서는 이름이 다를 수 있습니다.",
+  "refresh": "Claude가 기록을 추가할 수 없다고 하나요? Traty에서 «기록 추가 허용»을 켠 다음, Claude에서 «Settings» → «Plugins» → Traty를 열고 오른쪽 위 새로고침 버튼을 탭한 뒤 새 채팅을 시작하세요.",
+  "steps": "단계",
+  "list": [
+   "Traty에서 «설정» → «AI 어시스턴트»를 열고 동기화를 켜세요 – 켜지 않으면 어시스턴트가 공유 예산만 볼 수 있습니다.",
+   "Claude 앱에서 왼쪽 위 메뉴를 열고 «Settings» → «Plugins»로 이동하세요.",
+   "오른쪽 위 «+» → «Add custom connector»를 탭하세요.",
+   "«Server URL»에 https://api.traty.kz/mcp 를 붙여넣고 «Continue»를 탭하세요.",
+   "아무것도 바꾸지 말고 «Add»를 탭하세요.",
+   "목록에서 Traty 옆의 «Connect»를 탭한 다음 «Continue»를 탭하세요.",
+   "Traty 앱과 같은 계정으로 로그인하세요.",
+   "«허용»(Allow)을 클릭하세요.",
+   "새 채팅에서 물어보세요. 예: «이번 달 식료품에 얼마를 썼어?». Claude가 Traty 접근 권한을 요청하면 허용하세요."
+  ]
+ },
+ "zh": {
+  "brand": "记账",
+  "title": "连接 Claude",
+  "lead": "需要 Traty Plus 或 Pro。",
+  "hint": "图片中的按钮为英文。在您的语言中名称可能不同。",
+  "refresh": "Claude 说无法添加记录？请在 Traty 中开启“允许添加记录”，然后在 Claude 中打开“Settings”→“Plugins”→ Traty，点按右上角的刷新按钮，并开始新对话。",
+  "steps": "步骤",
+  "list": [
+   "在 Traty 中打开“设置”→“AI 助手”并开启同步 – 否则助手只能看到共享预算。",
+   "在 Claude 应用中打开左上角菜单 →“Settings”→“Plugins”。",
+   "点按右上角“+”→“Add custom connector”。",
+   "在“Server URL”中粘贴 https://api.traty.kz/mcp ，然后点按“Continue”。",
+   "无需更改，直接点按“Add”。",
+   "在列表中点按 Traty 旁边的“Connect”，再点按“Continue”。",
+   "用与 Traty 应用中相同的账号登录。",
+   "点击“允许”（Allow）。",
+   "在新聊天中提问，例如：“这个月我买食品杂货花了多少？”。如果 Claude 请求访问 Traty，请允许。"
+  ]
+ }
+};
+  var asked = new URLSearchParams(location.search).get("lang");
+  var phone = (navigator.language || "en").slice(0, 2);
+  var lang = TEXTS[asked] ? asked : TEXTS[phone] ? phone : "en";
+  var T = TEXTS[lang];
+  document.documentElement.lang = lang;
+  TratySite.mount({ page: "claude", lang: lang });
+  document.title = "Traty – " + T.title;
+  document.querySelectorAll("[data-t]").forEach(function (el) { el.textContent = T[el.getAttribute("data-t")]; });
+  // What to press, in quotes, set in bold; the two addresses are links.
+  function filled(text) {
+    var out = document.createDocumentFragment();
+    text.split(/([«“「][^»”」]*[»”」]|https:\/\/\S+\/mcp)/).forEach(function (part, i) {
+      if (!part) return;
+      if (!(i % 2)) return out.appendChild(document.createTextNode(part));
+      var bare = part.replace(/[«»“”「」]/g, "");
+      var node = document.createElement(bare === "chatgpt.com/plugins" ? "a" : "b");
+      if (node.href !== undefined) { node.href = "https://" + bare; node.target = "_blank"; node.rel = "noopener"; node.textContent = bare; }
+      else node.textContent = part;
+      out.appendChild(node);
+    });
+    return out;
+  }
+  T.list.forEach(function (step, i) {
+    var li = document.createElement("li");
+    var num = document.createElement("i"); num.textContent = i + 1; li.appendChild(num);
+    var span = document.createElement("span"); span.appendChild(filled(step));
+    if (SHOTS[i]) { var img = document.createElement("img"); img.className = "shot"; img.alt = ""; img.src = "claude-steps/" + SHOTS[i] + ".jpg"; span.appendChild(img); }
+    li.appendChild(span);
+    document.getElementById("list").appendChild(li);
+  });
+</script>
+</body>
+</html>
